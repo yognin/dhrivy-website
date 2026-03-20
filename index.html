@@ -3,16 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Dhrivy — AI-powered FashionTech platform for Indian D2C brands. Virtual Try-On, Voice of Customer Intelligence, and AI Content Generation.">
-<meta name="keywords" content="virtual try-on, Indian fashion, D2C brands, AI fashion, FashionTech, VTON India">
-<meta property="og:title" content="Dhrivy — Where Fashion Feels Right">
+<meta name="description" content="Dhrivy AI — AI-powered FashionTech platform for Indian D2C brands. Virtual Try-On, Voice of Customer Intelligence, and AI Content Generation.">
+<meta name="keywords" content="virtual try-on, Indian fashion, D2C brands, AI fashion, FashionTech, VTON India, Dhrivy AI">
+<meta property="og:title" content="Dhrivy AI — Where Fashion Feels Right">
 <meta property="og:description" content="AI-powered Virtual Try-On for Indian D2C fashion brands. Let your customers see themselves before they buy.">
 <meta property="og:url" content="https://dhrivy.ai">
-<title>Dhrivy — Where Fashion Feels Right</title>
+<title>Dhrivy AI — Where Fashion Feels Right</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@200;300;400;500;600&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
 <style>
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
- 
+
 :root {
   --earth-deep:   #2C1A0E;
   --earth-brown:  #8B5E3C;
@@ -27,18 +27,18 @@
   --grey-light:   #D4C9BC;
   --white:        #FFFDF9;
 }
- 
+
 html { scroll-behavior: smooth; }
- 
+
 body {
   background: var(--earth-cream);
   color: var(--ink);
   font-family: 'Jost', sans-serif;
   font-weight: 300;
   overflow-x: hidden;
-  cursor: none;
+  cursor: auto;
 }
- 
+
 /* Custom cursor */
 .cursor {
   position: fixed;
@@ -61,7 +61,7 @@ body {
   transform: translate(-50%, -50%);
 }
 a:hover ~ .cursor-ring, button:hover ~ .cursor-ring { width: 48px; height: 48px; }
- 
+
 /* ── NAVIGATION ─────────────────────────────────── */
 nav {
   position: fixed;
@@ -80,7 +80,7 @@ nav.scrolled {
   padding: 16px 60px;
   border-bottom: 1px solid var(--earth-sand);
 }
- 
+
 .nav-logo {
   display: flex;
   align-items: center;
@@ -95,7 +95,7 @@ nav.scrolled {
   letter-spacing: 0.05em;
 }
 .nav-logo-text span { color: var(--gold); }
- 
+
 .nav-links {
   display: flex;
   gap: 40px;
@@ -111,7 +111,7 @@ nav.scrolled {
   font-weight: 400;
 }
 .nav-links a:hover { color: var(--earth-brown); }
- 
+
 .nav-cta {
   font-size: 11px;
   letter-spacing: 0.2em;
@@ -127,7 +127,7 @@ nav.scrolled {
   text-decoration: none;
 }
 .nav-cta:hover { background: var(--earth-deep); transform: translateY(-1px); }
- 
+
 /* ── HERO ───────────────────────────────────────── */
 .hero {
   min-height: 100vh;
@@ -137,7 +137,7 @@ nav.scrolled {
   position: relative;
   overflow: hidden;
 }
- 
+
 /* Grain texture */
 .hero::before {
   content: '';
@@ -147,7 +147,7 @@ nav.scrolled {
   pointer-events: none;
   z-index: 1;
 }
- 
+
 /* Radial glow */
 .hero::after {
   content: '';
@@ -158,7 +158,7 @@ nav.scrolled {
   pointer-events: none;
   z-index: 1;
 }
- 
+
 .hero-left {
   display: flex;
   flex-direction: column;
@@ -167,7 +167,7 @@ nav.scrolled {
   position: relative;
   z-index: 2;
 }
- 
+
 .hero-eyebrow {
   font-size: 10px;
   letter-spacing: 0.45em;
@@ -178,7 +178,7 @@ nav.scrolled {
   animation: fadeUp 0.8s ease 0.3s forwards;
   font-weight: 500;
 }
- 
+
 .hero-headline {
   font-family: 'DM Serif Display', serif;
   font-size: clamp(48px, 5vw, 76px);
@@ -188,13 +188,13 @@ nav.scrolled {
   opacity: 0;
   animation: fadeUp 0.8s ease 0.5s forwards;
 }
- 
+
 .hero-headline em {
   font-style: italic;
   color: var(--gold);
   display: block;
 }
- 
+
 .hero-sub {
   font-family: 'Cormorant Garamond', serif;
   font-style: italic;
@@ -205,7 +205,7 @@ nav.scrolled {
   animation: fadeUp 0.8s ease 0.7s forwards;
   font-weight: 300;
 }
- 
+
 .hero-body {
   font-size: 15px;
   line-height: 1.8;
@@ -215,7 +215,7 @@ nav.scrolled {
   opacity: 0;
   animation: fadeUp 0.8s ease 0.9s forwards;
 }
- 
+
 .hero-actions {
   display: flex;
   gap: 20px;
@@ -223,7 +223,7 @@ nav.scrolled {
   opacity: 0;
   animation: fadeUp 0.8s ease 1.1s forwards;
 }
- 
+
 .btn-primary {
   display: inline-block;
   padding: 18px 40px;
@@ -238,7 +238,7 @@ nav.scrolled {
   font-family: 'Jost', sans-serif;
 }
 .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
- 
+
 .btn-secondary {
   display: inline-flex;
   align-items: center;
@@ -256,7 +256,7 @@ nav.scrolled {
 }
 .btn-secondary:hover { color: var(--gold); }
 .btn-secondary:hover::after { transform: translateX(4px); }
- 
+
 .hero-right {
   position: relative;
   z-index: 2;
@@ -266,12 +266,12 @@ nav.scrolled {
   opacity: 0;
   animation: fadeIn 1.2s ease 0.8s forwards;
 }
- 
+
 /* The Convergence Icon — Large */
 .hero-icon-wrap {
   position: relative;
 }
- 
+
 .hero-icon-wrap::before {
   content: '';
   position: absolute;
@@ -292,12 +292,12 @@ nav.scrolled {
   border: 1px solid rgba(201,151,58,0.04);
   animation: pulse 4s ease-in-out infinite 1s;
 }
- 
+
 @keyframes pulse {
   0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
   50% { transform: translate(-50%, -50%) scale(1.05); opacity: 0.6; }
 }
- 
+
 /* Hero stat strip */
 .hero-stats {
   position: absolute;
@@ -309,13 +309,13 @@ nav.scrolled {
   opacity: 0;
   animation: fadeUp 0.8s ease 1.3s forwards;
 }
- 
+
 .hero-stat {
   padding: 28px 40px;
   border-right: 1px solid rgba(255,255,255,0.06);
 }
 .hero-stat:last-child { border-right: none; }
- 
+
 .stat-value {
   font-family: 'Cormorant Garamond', serif;
   font-size: 32px;
@@ -331,10 +331,10 @@ nav.scrolled {
   color: rgba(250,246,240,0.4);
   font-weight: 400;
 }
- 
+
 /* ── SECTION SHARED ─────────────────────────────── */
 section { padding: 120px 60px; }
- 
+
 .section-tag {
   font-size: 9px;
   letter-spacing: 0.45em;
@@ -344,7 +344,7 @@ section { padding: 120px 60px; }
   margin-bottom: 20px;
   display: block;
 }
- 
+
 .section-headline {
   font-family: 'Cormorant Garamond', serif;
   font-size: clamp(36px, 4vw, 56px);
@@ -353,19 +353,19 @@ section { padding: 120px 60px; }
   color: var(--earth-deep);
   margin-bottom: 24px;
 }
- 
+
 .section-headline em {
   font-style: italic;
   color: var(--earth-brown);
 }
- 
+
 .section-body {
   font-size: 16px;
   line-height: 1.8;
   color: var(--grey);
   max-width: 560px;
 }
- 
+
 /* ── PROBLEM SECTION ────────────────────────────── */
 .problem {
   background: var(--white);
@@ -374,13 +374,13 @@ section { padding: 120px 60px; }
   gap: 80px;
   align-items: center;
 }
- 
+
 .problem-stories {
   display: flex;
   flex-direction: column;
   gap: 0;
 }
- 
+
 .story-card {
   padding: 32px 0;
   border-bottom: 1px solid var(--earth-sand);
@@ -394,7 +394,7 @@ section { padding: 120px 60px; }
 }
 .story-card.visible { opacity: 1; transform: translateX(0); }
 .story-card:first-child { border-top: 1px solid var(--earth-sand); }
- 
+
 .story-number {
   font-family: 'Cormorant Garamond', serif;
   font-size: 13px;
@@ -403,7 +403,7 @@ section { padding: 120px 60px; }
   letter-spacing: 0.1em;
   padding-top: 4px;
 }
- 
+
 .story-name {
   font-size: 13px;
   font-weight: 500;
@@ -414,7 +414,7 @@ section { padding: 120px 60px; }
   font-size: 10px;
   letter-spacing: 0.25em;
 }
- 
+
 .story-text {
   font-family: 'Cormorant Garamond', serif;
   font-size: 18px;
@@ -423,24 +423,24 @@ section { padding: 120px 60px; }
   line-height: 1.5;
   font-weight: 300;
 }
- 
+
 /* ── SOLUTION SECTION ───────────────────────────── */
 .solution {
   background: var(--earth-cream);
 }
- 
+
 .solution-inner {
   max-width: 1200px;
   margin: 0 auto;
 }
- 
+
 .solution-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 2px;
   margin-top: 80px;
 }
- 
+
 .solution-card {
   background: var(--white);
   padding: 48px 40px;
@@ -460,7 +460,7 @@ section { padding: 120px 60px; }
   transition: transform 0.4s ease;
 }
 .solution-card:hover::before { transform: scaleX(1); }
- 
+
 .card-phase {
   font-size: 9px;
   letter-spacing: 0.4em;
@@ -470,7 +470,7 @@ section { padding: 120px 60px; }
   margin-bottom: 20px;
   display: block;
 }
- 
+
 .card-title {
   font-family: 'Cormorant Garamond', serif;
   font-size: 26px;
@@ -479,21 +479,21 @@ section { padding: 120px 60px; }
   margin-bottom: 16px;
   line-height: 1.2;
 }
- 
+
 .card-body {
   font-size: 14px;
   line-height: 1.8;
   color: var(--grey);
   margin-bottom: 32px;
 }
- 
+
 .card-features {
   list-style: none;
   display: flex;
   flex-direction: column;
   gap: 10px;
 }
- 
+
 .card-features li {
   font-size: 13px;
   color: var(--ink-soft);
@@ -509,7 +509,7 @@ section { padding: 120px 60px; }
   flex-shrink: 0;
   margin-top: 9px;
 }
- 
+
 /* ── BELIEF SECTION ─────────────────────────────── */
 .belief {
   background: var(--earth-deep);
@@ -518,7 +518,7 @@ section { padding: 120px 60px; }
   overflow: hidden;
   padding: 140px 60px;
 }
- 
+
 .belief::before {
   content: '';
   position: absolute;
@@ -529,7 +529,7 @@ section { padding: 120px 60px; }
   border: 1px solid rgba(201,151,58,0.06);
   pointer-events: none;
 }
- 
+
 .belief-quote {
   font-family: 'Cormorant Garamond', serif;
   font-style: italic;
@@ -542,9 +542,9 @@ section { padding: 120px 60px; }
   position: relative;
   z-index: 1;
 }
- 
+
 .belief-quote em { color: var(--gold); font-style: normal; }
- 
+
 .belief-attr {
   font-size: 10px;
   letter-spacing: 0.4em;
@@ -554,7 +554,7 @@ section { padding: 120px 60px; }
   z-index: 1;
   font-weight: 400;
 }
- 
+
 /* ── PILOT SECTION ──────────────────────────────── */
 .pilot {
   background: var(--white);
@@ -563,7 +563,7 @@ section { padding: 120px 60px; }
   gap: 0;
   padding: 0;
 }
- 
+
 .pilot-left {
   background: var(--earth-brown);
   padding: 100px 80px;
@@ -571,18 +571,18 @@ section { padding: 120px 60px; }
   flex-direction: column;
   justify-content: center;
 }
- 
+
 .pilot-left .section-headline { color: var(--earth-cream); }
 .pilot-left .section-body { color: rgba(250,246,240,0.65); max-width: 400px; }
 .pilot-left .section-tag { color: var(--gold-light); }
- 
+
 .pilot-offer {
   display: flex;
   flex-direction: column;
   gap: 0;
   margin-top: 48px;
 }
- 
+
 .offer-item {
   padding: 20px 0;
   border-bottom: 1px solid rgba(255,255,255,0.1);
@@ -591,7 +591,7 @@ section { padding: 120px 60px; }
   gap: 16px;
 }
 .offer-item:first-child { border-top: 1px solid rgba(255,255,255,0.1); }
- 
+
 .offer-check {
   width: 20px; height: 20px;
   border-radius: 50%;
@@ -608,36 +608,36 @@ section { padding: 120px 60px; }
   border-radius: 50%;
   background: var(--gold);
 }
- 
+
 .offer-text {
   font-size: 15px;
   color: rgba(250,246,240,0.85);
   line-height: 1.5;
 }
 .offer-text strong { color: var(--earth-cream); font-weight: 500; }
- 
+
 .pilot-right {
   padding: 100px 80px;
   display: flex;
   flex-direction: column;
   justify-content: center;
 }
- 
+
 .pilot-right .section-tag { color: var(--gold); }
- 
+
 .contact-form {
   margin-top: 48px;
   display: flex;
   flex-direction: column;
   gap: 16px;
 }
- 
+
 .form-field {
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
- 
+
 .form-label {
   font-size: 10px;
   letter-spacing: 0.3em;
@@ -645,7 +645,7 @@ section { padding: 120px 60px; }
   color: var(--grey);
   font-weight: 500;
 }
- 
+
 .form-input {
   padding: 16px 20px;
   border: 1px solid var(--earth-sand);
@@ -656,11 +656,11 @@ section { padding: 120px 60px; }
   color: var(--ink);
   outline: none;
   transition: border-color 0.3s;
-  cursor: none;
+  cursor: text;
 }
 .form-input:focus { border-color: var(--earth-brown); }
 .form-input::placeholder { color: var(--grey-light); }
- 
+
 .form-submit {
   padding: 18px 40px;
   background: var(--earth-deep);
@@ -671,19 +671,19 @@ section { padding: 120px 60px; }
   text-transform: uppercase;
   font-weight: 500;
   border: none;
-  cursor: none;
+  cursor: pointer;
   transition: background 0.3s, transform 0.2s;
   margin-top: 8px;
   align-self: flex-start;
 }
 .form-submit:hover { background: var(--earth-brown); transform: translateY(-2px); }
- 
+
 .direct-contact {
   margin-top: 32px;
   padding-top: 32px;
   border-top: 1px solid var(--earth-sand);
 }
- 
+
 .contact-line {
   font-size: 13px;
   color: var(--grey);
@@ -705,7 +705,7 @@ section { padding: 120px 60px; }
   background: var(--gold);
   flex-shrink: 0;
 }
- 
+
 /* ── FOOTER ─────────────────────────────────────── */
 footer {
   background: var(--earth-deep);
@@ -715,7 +715,7 @@ footer {
   align-items: center;
   border-top: 1px solid rgba(255,255,255,0.04);
 }
- 
+
 .footer-brand {
   font-family: 'Cormorant Garamond', serif;
   font-size: 18px;
@@ -724,7 +724,7 @@ footer {
   letter-spacing: 0.05em;
 }
 .footer-brand span { color: var(--gold); }
- 
+
 .footer-tagline {
   font-size: 11px;
   letter-spacing: 0.25em;
@@ -732,7 +732,7 @@ footer {
   color: rgba(250,246,240,0.3);
   font-weight: 300;
 }
- 
+
 .footer-links {
   display: flex;
   gap: 32px;
@@ -748,7 +748,7 @@ footer {
   font-weight: 400;
 }
 .footer-links a:hover { color: var(--gold); }
- 
+
 /* ── ANIMATIONS ─────────────────────────────────── */
 @keyframes fadeUp {
   from { opacity: 0; transform: translateY(24px); }
@@ -762,40 +762,147 @@ footer {
   from { stroke-dashoffset: 800; }
   to   { stroke-dashoffset: 0; }
 }
- 
+
 .reveal {
   opacity: 0;
   transform: translateY(32px);
   transition: opacity 0.7s ease, transform 0.7s ease;
 }
 .reveal.visible { opacity: 1; transform: translateY(0); }
- 
+
 /* ── RESPONSIVE ─────────────────────────────────── */
 @media (max-width: 900px) {
-  nav { padding: 20px 30px; }
-  nav.scrolled { padding: 14px 30px; }
+
+  /* Navigation */
+  nav { padding: 16px 20px; }
+  nav.scrolled { padding: 12px 20px; }
   .nav-links { display: none; }
-  .hero { grid-template-columns: 1fr; }
+  .nav-cta { padding: 10px 16px; font-size: 10px; letter-spacing: 0.15em; }
+
+  /* Hero */
+  .hero { grid-template-columns: 1fr; min-height: auto; padding-bottom: 0; }
   .hero-right { display: none; }
-  .hero-left { padding: 120px 30px 80px; }
-  .hero-stats { grid-template-columns: 1fr; }
-  .hero-stat { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.06); }
-  section { padding: 80px 30px; }
-  .problem { grid-template-columns: 1fr; gap: 48px; }
-  .solution-grid { grid-template-columns: 1fr; }
-  .pilot { grid-template-columns: 1fr; }
-  .pilot-left, .pilot-right { padding: 60px 30px; }
-  footer { flex-direction: column; gap: 24px; text-align: center; }
-  .footer-links { flex-wrap: wrap; justify-content: center; }
+  .hero-left { padding: 96px 24px 140px; }
+  .hero-eyebrow { font-size: 9px; letter-spacing: 0.28em; margin-bottom: 20px; }
+  .hero-headline { font-size: 36px; line-height: 1.05; margin-bottom: 10px; }
+  .hero-sub { font-size: 17px; margin-bottom: 20px; }
+  .hero-body { font-size: 14px; line-height: 1.7; margin-bottom: 32px; max-width: 100%; }
+  .hero-actions { flex-direction: column; align-items: stretch; gap: 12px; }
+  .btn-primary { padding: 16px 24px; font-size: 11px; text-align: center; }
+  .btn-secondary { justify-content: center; }
+
+  /* Hero stats — clean vertical stack, no overflow */
+  .hero-stats {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+  .hero-stat {
+    padding: 18px 24px;
+    border-right: none;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .hero-stat:last-child { border-bottom: none; }
+  .stat-value { font-size: 24px; margin-bottom: 0; flex-shrink: 0; }
+  .stat-label { font-size: 11px; letter-spacing: 0.15em; }
+
+  /* Sections */
+  section { padding: 60px 24px; }
+
+  /* Section typography */
+  .section-tag { font-size: 9px; }
+  .section-headline { font-size: 30px; }
+  .section-body { font-size: 14px; max-width: 100%; }
+
+  /* Problem */
+  .problem { grid-template-columns: 1fr; gap: 40px; padding: 60px 24px; }
+  .story-card { grid-template-columns: 32px 1fr; gap: 12px; padding: 20px 0; }
+  .story-name { font-size: 9px; }
+  .story-text { font-size: 16px; }
+
+  /* Solution */
+  .solution { padding: 60px 24px; }
+  .solution-grid { grid-template-columns: 1fr; margin-top: 40px; gap: 2px; }
+  .solution-card { padding: 32px 24px; }
+  .card-phase { font-size: 9px; }
+  .card-title { font-size: 22px; }
+  .card-body { font-size: 13px; margin-bottom: 24px; }
+  .card-features li { font-size: 12px; }
+
+  /* Belief */
+  .belief { padding: 80px 24px; }
+  .belief-quote { font-size: 20px; line-height: 1.5; }
+  .belief-attr { font-size: 9px; letter-spacing: 0.25em; }
+
+  /* Pilot */
+  .pilot { grid-template-columns: 1fr; padding: 0; }
+  .pilot-left { padding: 60px 24px; }
+  .pilot-right { padding: 60px 24px; }
+  .pilot-left .section-headline { font-size: 36px; }
+  .offer-item { padding: 16px 0; }
+  .offer-text { font-size: 14px; }
+  .contact-form { margin-top: 32px; gap: 14px; }
+  .form-label { font-size: 9px; }
+  .form-input { font-size: 15px; padding: 14px 16px; }
+  .form-submit {
+    padding: 16px 24px;
+    font-size: 11px;
+    width: 100%;
+    text-align: center;
+    align-self: stretch;
+  }
+  .direct-contact { margin-top: 24px; padding-top: 24px; }
+  .contact-line { font-size: 12px; flex-wrap: wrap; }
+
+  /* Footer */
+  footer {
+    flex-direction: column;
+    gap: 20px;
+    text-align: center;
+    padding: 40px 24px;
+  }
+  .footer-brand { font-size: 16px; }
+  .footer-links {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+  }
+  .footer-tagline { font-size: 10px; }
+}
+
+/* Extra small phones — 375px and below */
+@media (max-width: 400px) {
+  .hero-left { padding: 88px 16px 130px; }
+  .hero-headline { font-size: 30px; }
+  .hero-sub { font-size: 16px; }
+  section { padding: 48px 16px; }
+  .problem { padding: 48px 16px; }
+  .solution { padding: 48px 16px; }
+  .pilot-left, .pilot-right { padding: 48px 16px; }
+  footer { padding: 32px 16px; }
+  .stat-value { font-size: 20px; }
+  .stat-label { font-size: 10px; }
+  .belief-quote { font-size: 18px; }
+  .section-headline { font-size: 26px; }
+  .belief { padding: 60px 16px; }
+}
+
+/* Hide custom cursor on touch devices */
+@media (hover: none) {
+  .cursor, .cursor-ring { display: none; }
 }
 </style>
 </head>
 <body>
- 
+
 <!-- Custom cursor -->
 <div class="cursor" id="cursor"></div>
 <div class="cursor-ring" id="cursorRing"></div>
- 
+
 <!-- ── NAVIGATION ──────────────────────────────── -->
 <nav id="nav">
   <a href="#" class="nav-logo">
@@ -814,7 +921,7 @@ footer {
   </ul>
   <a href="#pilot" class="nav-cta">Request Pilot</a>
 </nav>
- 
+
 <!-- ── HERO ───────────────────────────────────────── -->
 <section class="hero" id="home">
   <div class="hero-left">
@@ -834,7 +941,7 @@ footer {
       <a href="#solution" class="btn-secondary">See How It Works</a>
     </div>
   </div>
- 
+
   <div class="hero-right">
     <div class="hero-icon-wrap">
       <svg width="280" height="280" viewBox="0 0 280 280" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -842,22 +949,22 @@ footer {
         <circle cx="140" cy="140" r="130" stroke="#C9973A" stroke-width="0.5" opacity="0.1"/>
         <circle cx="140" cy="140" r="100" stroke="#C9973A" stroke-width="0.5" opacity="0.08"/>
         <circle cx="140" cy="140" r="70" stroke="#C9973A" stroke-width="0.5" opacity="0.06"/>
- 
+
         <!-- Brand curve — left -->
         <path d="M 70 78 C 70 78, 54 106, 54 140 C 54 174, 70 202, 94 218"
           stroke="#8B5E3C" stroke-width="3" stroke-linecap="round" fill="none"
           stroke-dasharray="800" stroke-dashoffset="800"
           style="animation: drawLine 2s ease 1s forwards;"/>
- 
+
         <!-- Customer curve — right arc -->
         <path d="M 94 62 C 148 62, 202 94, 210 140 C 218 186, 172 226, 94 226"
           stroke="#C49A6C" stroke-width="2.5" stroke-linecap="round" fill="none"
           stroke-dasharray="800" stroke-dashoffset="800"
           style="animation: drawLine 2s ease 1.4s forwards;"/>
- 
+
         <!-- Inner warmth glow -->
         <ellipse cx="148" cy="140" rx="52" ry="64" fill="rgba(201,151,58,0.04)"/>
- 
+
         <!-- Meeting point — the spark -->
         <circle cx="210" cy="140" r="8" fill="#C9973A" opacity="0"
           style="animation: fadeIn 0.5s ease 2.8s forwards;"/>
@@ -865,11 +972,11 @@ footer {
           style="animation: fadeIn 0.5s ease 3s forwards;"/>
         <circle cx="210" cy="140" r="28" stroke="#C9973A" stroke-width="0.5" opacity="0"
           style="animation: fadeIn 0.5s ease 3.2s forwards; opacity: 0.3;"/>
- 
+
         <!-- D letterform hint -->
         <path d="M 94 90 L 94 190 L 126 190 C 162 190, 186 168, 186 140 C 186 112, 162 90, 126 90 Z"
           stroke="rgba(250,246,240,0.04)" stroke-width="1" fill="none"/>
- 
+
         <!-- Label text -->
         <text x="140" y="258" text-anchor="middle"
           font-family="'Cormorant Garamond', serif" font-size="11"
@@ -879,7 +986,7 @@ footer {
       </svg>
     </div>
   </div>
- 
+
   <!-- Stats -->
   <div class="hero-stats">
     <div class="hero-stat">
@@ -896,7 +1003,7 @@ footer {
     </div>
   </div>
 </section>
- 
+
 <!-- ── PROBLEM ─────────────────────────────────────── -->
 <section class="problem" id="problem">
   <div class="problem-left">
@@ -910,7 +1017,7 @@ footer {
       This is not a customer problem. This is a system problem. And it is completely solvable.
     </p>
   </div>
- 
+
   <div class="problem-stories">
     <div class="story-card">
       <span class="story-number">01</span>
@@ -942,14 +1049,14 @@ footer {
     </div>
   </div>
 </section>
- 
+
 <!-- ── SOLUTION ────────────────────────────────────── -->
 <section class="solution" id="solution">
   <div class="solution-inner">
     <span class="section-tag reveal">The Platform</span>
     <h2 class="section-headline reveal">One platform.<br><em>The complete journey.</em></h2>
     <p class="section-body reveal">Dhrivy understands your customer before purchase, during purchase, and after purchase. No other platform in Indian fashion does all three.</p>
- 
+
     <div class="solution-grid">
       <!-- Card 1 -->
       <div class="solution-card reveal">
@@ -964,7 +1071,7 @@ footer {
           <li>Indian skin tones and body types optimised</li>
         </ul>
       </div>
- 
+
       <!-- Card 2 -->
       <div class="solution-card reveal">
         <span class="card-phase">Layer 02 — Phase 2</span>
@@ -978,7 +1085,7 @@ footer {
           <li>Post-purchase intelligence dashboard</li>
         </ul>
       </div>
- 
+
       <!-- Card 3 -->
       <div class="solution-card reveal">
         <span class="card-phase">Layer 03 — Phase 3</span>
@@ -995,7 +1102,7 @@ footer {
     </div>
   </div>
 </section>
- 
+
 <!-- ── BELIEF ───────────────────────────────────────── -->
 <section class="belief">
   <p class="belief-quote reveal">
@@ -1004,9 +1111,9 @@ footer {
     so fashion stops being a gamble<br>
     and starts being a conversation."
   </p>
-  <span class="belief-attr reveal">Yoga · Founder, Dhrivy.ai · Chennai, India</span>
+  <span class="belief-attr reveal">Yoga · Founder & CEO, Dhrivy AI Private Limited · Chennai, India</span>
 </section>
- 
+
 <!-- ── PILOT ────────────────────────────────────────── -->
 <section class="pilot" id="pilot">
   <div class="pilot-left">
@@ -1015,7 +1122,7 @@ footer {
     <p class="section-body" style="margin-top: 24px;">
       We're onboarding our first cohort of Indian D2C fashion brands. You get the full platform — completely free for 60 days. We get honest feedback.
     </p>
- 
+
     <div class="pilot-offer">
       <div class="offer-item">
         <div class="offer-check"></div>
@@ -1039,12 +1146,12 @@ footer {
       </div>
     </div>
   </div>
- 
+
   <div class="pilot-right">
     <span class="section-tag">Get Started</span>
     <h2 class="section-headline" style="font-size: 36px;">Request your<br><em>free pilot.</em></h2>
     <p class="section-body" style="margin-top: 16px;">Tell us about your brand. We'll reach out within 24 hours to schedule a demo.</p>
- 
+
     <form class="contact-form" onsubmit="handleSubmit(event)">
       <div class="form-field">
         <label class="form-label">Your Name</label>
@@ -1064,42 +1171,42 @@ footer {
       </div>
       <button type="submit" class="form-submit">Request Free Pilot →</button>
     </form>
- 
+
     <div class="direct-contact">
-      <p class="contact-line">Email: <a href="mailto:yoga@dhrivy.ai">yoga@dhrivy.ai</a></p>
+      <p class="contact-line">Email: <a href="/cdn-cgi/l/email-protection#5f2630383e1f3b372d362926713e36"><span class="__cf_email__" data-cfemail="720b1d151332161a001b040b5c131b">[email&#160;protected]</span></a></p>
       <p class="contact-line">LinkedIn: <a href="https://linkedin.com/company/dhrivy-ai" target="_blank">linkedin.com/company/dhrivy-ai</a></p>
       <p class="contact-line">Based in: <a href="#">Chennai, India</a></p>
     </div>
   </div>
 </section>
- 
+
 <!-- ── FOOTER ──────────────────────────────────────── -->
 <footer>
   <div>
     <p class="footer-brand">Dhrivy<span>.ai</span></p>
     <p class="footer-tagline" style="margin-top: 6px;">Where Fashion Feels Right</p>
   </div>
-  <p class="footer-tagline">© 2026 Dhrivy Technology Pvt Ltd · Chennai, India</p>
+  <p class="footer-tagline">© 2026 Dhrivy AI Private Limited · Chennai, India</p>
   <ul class="footer-links">
     <li><a href="#problem">Problem</a></li>
     <li><a href="#solution">Platform</a></li>
     <li><a href="#pilot">Pilot</a></li>
-    <li><a href="mailto:yoga@dhrivy.ai">Contact</a></li>
+    <li><a href="/cdn-cgi/l/email-protection#077e68606647636f756e717e29666e">Contact</a></li>
   </ul>
 </footer>
- 
-<script>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
 // ── Custom cursor
 const cursor = document.getElementById('cursor');
 const cursorRing = document.getElementById('cursorRing');
 let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
- 
+
 document.addEventListener('mousemove', e => {
   mouseX = e.clientX; mouseY = e.clientY;
   cursor.style.left = mouseX + 'px';
   cursor.style.top = mouseY + 'px';
 });
- 
+
 function animateRing() {
   ringX += (mouseX - ringX) * 0.12;
   ringY += (mouseY - ringY) * 0.12;
@@ -1108,13 +1215,13 @@ function animateRing() {
   requestAnimationFrame(animateRing);
 }
 animateRing();
- 
+
 // ── Nav scroll
 const nav = document.getElementById('nav');
 window.addEventListener('scroll', () => {
   nav.classList.toggle('scrolled', window.scrollY > 60);
 });
- 
+
 // ── Scroll reveal
 const reveals = document.querySelectorAll('.reveal, .story-card');
 const observer = new IntersectionObserver(entries => {
@@ -1126,7 +1233,7 @@ const observer = new IntersectionObserver(entries => {
   });
 }, { threshold: 0.1 });
 reveals.forEach(el => observer.observe(el));
- 
+
 // ── Form submit
 function handleSubmit(e) {
   e.preventDefault();
@@ -1138,18 +1245,6 @@ function handleSubmit(e) {
     btn.textContent = "We'll be in touch within 24 hours →";
   }, 1500);
 }
- 
+
 // ── Smooth anchor scroll
-document.querySelectorAll('a[href^="#"]').forEach(a => {
-  a.addEventListener('click', e => {
-    const target = document.querySelector(a.getAttribute('href'));
-    if (target) {
-      e.preventDefault();
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  });
-});
-</script>
-</body>
-</html>
- 
+document.querySelectorAll('a[href^="#"]').forE

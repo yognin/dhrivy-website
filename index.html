@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Dhrivy — AI-powered FashionTech platform for Indian D2C brands. Virtual Try-On, Voice of Customer Intelligence, and AI Content Generation.">
+<meta name="keywords" content="virtual try-on, Indian fashion, D2C brands, AI fashion, FashionTech, VTON India">
+<meta property="og:title" content="Dhrivy — Where Fashion Feels Right">
+<meta property="og:description" content="AI-powered Virtual Try-On for Indian D2C fashion brands. Let your customers see themselves before they buy.">
+<meta property="og:url" content="https://dhrivy.ai">
+<title>Dhrivy — Where Fashion Feels Right</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@200;300;400;500;600&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+ 
+:root {
+  --earth-deep:   #2C1A0E;
+  --earth-brown:  #8B5E3C;
+  --earth-warm:   #C49A6C;
+  --earth-sand:   #E8D5B7;
+  --earth-cream:  #FAF6F0;
+  --gold:         #C9973A;
+  --gold-light:   #E8C97A;
+  --ink:          #1A1209;
+  --ink-soft:     #3D2B1A;
+  --grey:         #8C7B6B;
+  --grey-light:   #D4C9BC;
+  --white:        #FFFDF9;
+}
+ 
+html { scroll-behavior: smooth; }
+ 
+body {
+  background: var(--earth-cream);
+  color: var(--ink);
+  font-family: 'Jost', sans-serif;
+  font-weight: 300;
+  overflow-x: hidden;
+  cursor: none;
+}
+ 
+/* Custom cursor */
+.cursor {
+  position: fixed;
+  width: 8px; height: 8px;
+  background: var(--gold);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transition: transform 0.15s ease;
+  transform: translate(-50%, -50%);
+}
+.cursor-ring {
+  position: fixed;
+  width: 32px; height: 32px;
+  border: 1px solid rgba(201,151,58,0.4);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transition: transform 0.4s ease, width 0.3s, height 0.3s;
+  transform: translate(-50%, -50%);
+}
+a:hover ~ .cursor-ring, button:hover ~ .cursor-ring { width: 48px; height: 48px; }
+ 
+/* ── NAVIGATION ─────────────────────────────────── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 24px 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  mix-blend-mode: normal;
+  transition: background 0.4s ease, padding 0.4s ease;
+}
+nav.scrolled {
+  background: rgba(250,246,240,0.95);
+  backdrop-filter: blur(12px);
+  padding: 16px 60px;
+  border-bottom: 1px solid var(--earth-sand);
+}
+ 
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+.nav-logo-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 500;
+  font-size: 22px;
+  color: var(--earth-deep);
+  letter-spacing: 0.05em;
+}
+.nav-logo-text span { color: var(--gold); }
+ 
+.nav-links {
+  display: flex;
+  gap: 40px;
+  list-style: none;
+}
+.nav-links a {
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--grey);
+  text-decoration: none;
+  transition: color 0.3s;
+  font-weight: 400;
+}
+.nav-links a:hover { color: var(--earth-brown); }
+ 
+.nav-cta {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--white);
+  background: var(--earth-brown);
+  border: none;
+  padding: 12px 28px;
+  cursor: none;
+  transition: background 0.3s, transform 0.2s;
+  font-family: 'Jost', sans-serif;
+  font-weight: 500;
+  text-decoration: none;
+}
+.nav-cta:hover { background: var(--earth-deep); transform: translateY(-1px); }
+ 
+/* ── HERO ───────────────────────────────────────── */
+.hero {
+  min-height: 100vh;
+  background: var(--earth-deep);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  position: relative;
+  overflow: hidden;
+}
+ 
+/* Grain texture */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1;
+}
+ 
+/* Radial glow */
+.hero::after {
+  content: '';
+  position: absolute;
+  top: -20%; left: -10%;
+  width: 70%; height: 130%;
+  background: radial-gradient(ellipse, rgba(139,94,60,0.12) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: 1;
+}
+ 
+.hero-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 140px 80px 80px;
+  position: relative;
+  z-index: 2;
+}
+ 
+.hero-eyebrow {
+  font-size: 10px;
+  letter-spacing: 0.45em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 32px;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 0.3s forwards;
+  font-weight: 500;
+}
+ 
+.hero-headline {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(48px, 5vw, 76px);
+  line-height: 1.05;
+  color: var(--earth-cream);
+  margin-bottom: 12px;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 0.5s forwards;
+}
+ 
+.hero-headline em {
+  font-style: italic;
+  color: var(--gold);
+  display: block;
+}
+ 
+.hero-sub {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 22px;
+  color: var(--earth-warm);
+  margin-bottom: 48px;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 0.7s forwards;
+  font-weight: 300;
+}
+ 
+.hero-body {
+  font-size: 15px;
+  line-height: 1.8;
+  color: rgba(250,246,240,0.6);
+  max-width: 420px;
+  margin-bottom: 56px;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 0.9s forwards;
+}
+ 
+.hero-actions {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 1.1s forwards;
+}
+ 
+.btn-primary {
+  display: inline-block;
+  padding: 18px 40px;
+  background: var(--gold);
+  color: var(--earth-deep);
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.3s, transform 0.2s;
+  font-family: 'Jost', sans-serif;
+}
+.btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+ 
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--earth-sand);
+  font-size: 12px;
+  letter-spacing: 0.15em;
+  text-decoration: none;
+  transition: color 0.3s;
+  font-family: 'Jost', sans-serif;
+}
+.btn-secondary::after {
+  content: '→';
+  transition: transform 0.3s;
+}
+.btn-secondary:hover { color: var(--gold); }
+.btn-secondary:hover::after { transform: translateX(4px); }
+ 
+.hero-right {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  animation: fadeIn 1.2s ease 0.8s forwards;
+}
+ 
+/* The Convergence Icon — Large */
+.hero-icon-wrap {
+  position: relative;
+}
+ 
+.hero-icon-wrap::before {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 320px; height: 320px;
+  border-radius: 50%;
+  border: 1px solid rgba(201,151,58,0.08);
+  animation: pulse 4s ease-in-out infinite;
+}
+.hero-icon-wrap::after {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 440px; height: 440px;
+  border-radius: 50%;
+  border: 1px solid rgba(201,151,58,0.04);
+  animation: pulse 4s ease-in-out infinite 1s;
+}
+ 
+@keyframes pulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+  50% { transform: translate(-50%, -50%) scale(1.05); opacity: 0.6; }
+}
+ 
+/* Hero stat strip */
+.hero-stats {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid rgba(255,255,255,0.06);
+  z-index: 2;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 1.3s forwards;
+}
+ 
+.hero-stat {
+  padding: 28px 40px;
+  border-right: 1px solid rgba(255,255,255,0.06);
+}
+.hero-stat:last-child { border-right: none; }
+ 
+.stat-value {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 32px;
+  font-weight: 300;
+  color: var(--gold);
+  display: block;
+  margin-bottom: 4px;
+}
+.stat-label {
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: rgba(250,246,240,0.4);
+  font-weight: 400;
+}
+ 
+/* ── SECTION SHARED ─────────────────────────────── */
+section { padding: 120px 60px; }
+ 
+.section-tag {
+  font-size: 9px;
+  letter-spacing: 0.45em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 500;
+  margin-bottom: 20px;
+  display: block;
+}
+ 
+.section-headline {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(36px, 4vw, 56px);
+  font-weight: 300;
+  line-height: 1.1;
+  color: var(--earth-deep);
+  margin-bottom: 24px;
+}
+ 
+.section-headline em {
+  font-style: italic;
+  color: var(--earth-brown);
+}
+ 
+.section-body {
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--grey);
+  max-width: 560px;
+}
+ 
+/* ── PROBLEM SECTION ────────────────────────────── */
+.problem {
+  background: var(--white);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+ 
+.problem-stories {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+ 
+.story-card {
+  padding: 32px 0;
+  border-bottom: 1px solid var(--earth-sand);
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  gap: 20px;
+  align-items: start;
+  opacity: 0;
+  transform: translateX(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.story-card.visible { opacity: 1; transform: translateX(0); }
+.story-card:first-child { border-top: 1px solid var(--earth-sand); }
+ 
+.story-number {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 13px;
+  color: var(--gold);
+  font-weight: 300;
+  letter-spacing: 0.1em;
+  padding-top: 4px;
+}
+ 
+.story-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--earth-brown);
+  letter-spacing: 0.05em;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  font-size: 10px;
+  letter-spacing: 0.25em;
+}
+ 
+.story-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px;
+  font-style: italic;
+  color: var(--ink-soft);
+  line-height: 1.5;
+  font-weight: 300;
+}
+ 
+/* ── SOLUTION SECTION ───────────────────────────── */
+.solution {
+  background: var(--earth-cream);
+}
+ 
+.solution-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+ 
+.solution-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  margin-top: 80px;
+}
+ 
+.solution-card {
+  background: var(--white);
+  padding: 48px 40px;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s ease;
+}
+.solution-card:hover { transform: translateY(-4px); }
+.solution-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s ease;
+}
+.solution-card:hover::before { transform: scaleX(1); }
+ 
+.card-phase {
+  font-size: 9px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 500;
+  margin-bottom: 20px;
+  display: block;
+}
+ 
+.card-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 26px;
+  font-weight: 400;
+  color: var(--earth-deep);
+  margin-bottom: 16px;
+  line-height: 1.2;
+}
+ 
+.card-body {
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--grey);
+  margin-bottom: 32px;
+}
+ 
+.card-features {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+ 
+.card-features li {
+  font-size: 13px;
+  color: var(--ink-soft);
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  line-height: 1.5;
+}
+.card-features li::before {
+  content: '';
+  width: 16px; height: 1px;
+  background: var(--gold);
+  flex-shrink: 0;
+  margin-top: 9px;
+}
+ 
+/* ── BELIEF SECTION ─────────────────────────────── */
+.belief {
+  background: var(--earth-deep);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  padding: 140px 60px;
+}
+ 
+.belief::before {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 600px; height: 600px;
+  border-radius: 50%;
+  border: 1px solid rgba(201,151,58,0.06);
+  pointer-events: none;
+}
+ 
+.belief-quote {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(24px, 3vw, 40px);
+  line-height: 1.5;
+  color: var(--earth-cream);
+  max-width: 800px;
+  margin: 0 auto 40px;
+  position: relative;
+  z-index: 1;
+}
+ 
+.belief-quote em { color: var(--gold); font-style: normal; }
+ 
+.belief-attr {
+  font-size: 10px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--earth-warm);
+  position: relative;
+  z-index: 1;
+  font-weight: 400;
+}
+ 
+/* ── PILOT SECTION ──────────────────────────────── */
+.pilot {
+  background: var(--white);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  padding: 0;
+}
+ 
+.pilot-left {
+  background: var(--earth-brown);
+  padding: 100px 80px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+ 
+.pilot-left .section-headline { color: var(--earth-cream); }
+.pilot-left .section-body { color: rgba(250,246,240,0.65); max-width: 400px; }
+.pilot-left .section-tag { color: var(--gold-light); }
+ 
+.pilot-offer {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-top: 48px;
+}
+ 
+.offer-item {
+  padding: 20px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+.offer-item:first-child { border-top: 1px solid rgba(255,255,255,0.1); }
+ 
+.offer-check {
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  background: rgba(201,151,58,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.offer-check::after {
+  content: '';
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+ 
+.offer-text {
+  font-size: 15px;
+  color: rgba(250,246,240,0.85);
+  line-height: 1.5;
+}
+.offer-text strong { color: var(--earth-cream); font-weight: 500; }
+ 
+.pilot-right {
+  padding: 100px 80px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+ 
+.pilot-right .section-tag { color: var(--gold); }
+ 
+.contact-form {
+  margin-top: 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+ 
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+ 
+.form-label {
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--grey);
+  font-weight: 500;
+}
+ 
+.form-input {
+  padding: 16px 20px;
+  border: 1px solid var(--earth-sand);
+  background: var(--earth-cream);
+  font-family: 'Jost', sans-serif;
+  font-size: 15px;
+  font-weight: 300;
+  color: var(--ink);
+  outline: none;
+  transition: border-color 0.3s;
+  cursor: none;
+}
+.form-input:focus { border-color: var(--earth-brown); }
+.form-input::placeholder { color: var(--grey-light); }
+ 
+.form-submit {
+  padding: 18px 40px;
+  background: var(--earth-deep);
+  color: var(--earth-cream);
+  font-family: 'Jost', sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  font-weight: 500;
+  border: none;
+  cursor: none;
+  transition: background 0.3s, transform 0.2s;
+  margin-top: 8px;
+  align-self: flex-start;
+}
+.form-submit:hover { background: var(--earth-brown); transform: translateY(-2px); }
+ 
+.direct-contact {
+  margin-top: 32px;
+  padding-top: 32px;
+  border-top: 1px solid var(--earth-sand);
+}
+ 
+.contact-line {
+  font-size: 13px;
+  color: var(--grey);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.contact-line a {
+  color: var(--earth-brown);
+  text-decoration: none;
+  font-weight: 400;
+  transition: color 0.3s;
+}
+.contact-line a:hover { color: var(--gold); }
+.contact-line::before {
+  content: '';
+  width: 16px; height: 1px;
+  background: var(--gold);
+  flex-shrink: 0;
+}
+ 
+/* ── FOOTER ─────────────────────────────────────── */
+footer {
+  background: var(--earth-deep);
+  padding: 48px 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid rgba(255,255,255,0.04);
+}
+ 
+.footer-brand {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px;
+  color: var(--earth-cream);
+  font-weight: 400;
+  letter-spacing: 0.05em;
+}
+.footer-brand span { color: var(--gold); }
+ 
+.footer-tagline {
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: rgba(250,246,240,0.3);
+  font-weight: 300;
+}
+ 
+.footer-links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+.footer-links a {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(250,246,240,0.35);
+  text-decoration: none;
+  transition: color 0.3s;
+  font-weight: 400;
+}
+.footer-links a:hover { color: var(--gold); }
+ 
+/* ── ANIMATIONS ─────────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes drawLine {
+  from { stroke-dashoffset: 800; }
+  to   { stroke-dashoffset: 0; }
+}
+ 
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+ 
+/* ── RESPONSIVE ─────────────────────────────────── */
+@media (max-width: 900px) {
+  nav { padding: 20px 30px; }
+  nav.scrolled { padding: 14px 30px; }
+  .nav-links { display: none; }
+  .hero { grid-template-columns: 1fr; }
+  .hero-right { display: none; }
+  .hero-left { padding: 120px 30px 80px; }
+  .hero-stats { grid-template-columns: 1fr; }
+  .hero-stat { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.06); }
+  section { padding: 80px 30px; }
+  .problem { grid-template-columns: 1fr; gap: 48px; }
+  .solution-grid { grid-template-columns: 1fr; }
+  .pilot { grid-template-columns: 1fr; }
+  .pilot-left, .pilot-right { padding: 60px 30px; }
+  footer { flex-direction: column; gap: 24px; text-align: center; }
+  .footer-links { flex-wrap: wrap; justify-content: center; }
+}
+</style>
+</head>
+<body>
+ 
+<!-- Custom cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+ 
+<!-- ── NAVIGATION ──────────────────────────────── -->
+<nav id="nav">
+  <a href="#" class="nav-logo">
+    <svg width="32" height="32" viewBox="0 0 72 72" fill="none">
+      <circle cx="36" cy="36" r="33" stroke="#C9973A" stroke-width="0.5" opacity="0.4"/>
+      <path d="M 18 20 C 18 20, 14 28, 14 36 C 14 44, 18 52, 24 56" stroke="#8B5E3C" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+      <path d="M 24 16 C 38 16, 52 24, 54 36 C 56 48, 44 58, 24 58" stroke="#C49A6C" stroke-width="2" stroke-linecap="round" fill="none"/>
+      <circle cx="54" cy="36" r="3.5" fill="#C9973A"/>
+    </svg>
+    <span class="nav-logo-text">Dhrivy<span>.ai</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#problem">The Problem</a></li>
+    <li><a href="#solution">The Platform</a></li>
+    <li><a href="#pilot">Pilot Program</a></li>
+  </ul>
+  <a href="#pilot" class="nav-cta">Request Pilot</a>
+</nav>
+ 
+<!-- ── HERO ───────────────────────────────────────── -->
+<section class="hero" id="home">
+  <div class="hero-left">
+    <span class="hero-eyebrow">AI-Powered FashionTech · Chennai, India</span>
+    <h1 class="hero-headline">
+      Where Fashion
+      <em>Feels Right.</em>
+    </h1>
+    <p class="hero-sub">Virtual Try-On for Indian D2C Fashion Brands</p>
+    <p class="hero-body">
+      Your customers see themselves in your clothes before they buy.
+      Right fit. Right colour. Right confidence.
+      Fewer returns. Higher conversion. Deeper connection.
+    </p>
+    <div class="hero-actions">
+      <a href="#pilot" class="btn-primary">Request Free Pilot</a>
+      <a href="#solution" class="btn-secondary">See How It Works</a>
+    </div>
+  </div>
+ 
+  <div class="hero-right">
+    <div class="hero-icon-wrap">
+      <svg width="280" height="280" viewBox="0 0 280 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Outer rings -->
+        <circle cx="140" cy="140" r="130" stroke="#C9973A" stroke-width="0.5" opacity="0.1"/>
+        <circle cx="140" cy="140" r="100" stroke="#C9973A" stroke-width="0.5" opacity="0.08"/>
+        <circle cx="140" cy="140" r="70" stroke="#C9973A" stroke-width="0.5" opacity="0.06"/>
+ 
+        <!-- Brand curve — left -->
+        <path d="M 70 78 C 70 78, 54 106, 54 140 C 54 174, 70 202, 94 218"
+          stroke="#8B5E3C" stroke-width="3" stroke-linecap="round" fill="none"
+          stroke-dasharray="800" stroke-dashoffset="800"
+          style="animation: drawLine 2s ease 1s forwards;"/>
+ 
+        <!-- Customer curve — right arc -->
+        <path d="M 94 62 C 148 62, 202 94, 210 140 C 218 186, 172 226, 94 226"
+          stroke="#C49A6C" stroke-width="2.5" stroke-linecap="round" fill="none"
+          stroke-dasharray="800" stroke-dashoffset="800"
+          style="animation: drawLine 2s ease 1.4s forwards;"/>
+ 
+        <!-- Inner warmth glow -->
+        <ellipse cx="148" cy="140" rx="52" ry="64" fill="rgba(201,151,58,0.04)"/>
+ 
+        <!-- Meeting point — the spark -->
+        <circle cx="210" cy="140" r="8" fill="#C9973A" opacity="0"
+          style="animation: fadeIn 0.5s ease 2.8s forwards;"/>
+        <circle cx="210" cy="140" r="16" stroke="#C9973A" stroke-width="0.5" opacity="0"
+          style="animation: fadeIn 0.5s ease 3s forwards;"/>
+        <circle cx="210" cy="140" r="28" stroke="#C9973A" stroke-width="0.5" opacity="0"
+          style="animation: fadeIn 0.5s ease 3.2s forwards; opacity: 0.3;"/>
+ 
+        <!-- D letterform hint -->
+        <path d="M 94 90 L 94 190 L 126 190 C 162 190, 186 168, 186 140 C 186 112, 162 90, 126 90 Z"
+          stroke="rgba(250,246,240,0.04)" stroke-width="1" fill="none"/>
+ 
+        <!-- Label text -->
+        <text x="140" y="258" text-anchor="middle"
+          font-family="'Cormorant Garamond', serif" font-size="11"
+          fill="rgba(196,154,108,0.5)" letter-spacing="6" font-style="italic">
+          WHERE FASHION FEELS RIGHT
+        </text>
+      </svg>
+    </div>
+  </div>
+ 
+  <!-- Stats -->
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <span class="stat-value">₹40,000 Cr</span>
+      <span class="stat-label">Lost to returns annually in India</span>
+    </div>
+    <div class="hero-stat">
+      <span class="stat-value">30–40%</span>
+      <span class="stat-label">Average D2C fashion return rate</span>
+    </div>
+    <div class="hero-stat">
+      <span class="stat-value">38.3%</span>
+      <span class="stat-label">VTON market CAGR in India</span>
+    </div>
+  </div>
+</section>
+ 
+<!-- ── PROBLEM ─────────────────────────────────────── -->
+<section class="problem" id="problem">
+  <div class="problem-left">
+    <span class="section-tag reveal">The Problem</span>
+    <h2 class="section-headline reveal">Fashion is bought<br><em>in the dark.</em></h2>
+    <p class="section-body reveal">
+      Your customer makes a ₹1,500 decision based on a flat image on a model who looks nothing like them. They guess. They buy. They return. You lose margin, inventory, and trust — every single day.
+    </p>
+    <br>
+    <p class="section-body reveal" style="margin-top: 16px;">
+      This is not a customer problem. This is a system problem. And it is completely solvable.
+    </p>
+  </div>
+ 
+  <div class="problem-stories">
+    <div class="story-card">
+      <span class="story-number">01</span>
+      <div>
+        <span class="story-name">Priya — The Wedding Outfit</span>
+        <p class="story-text">"She loved the silk kurta. Bought it. The colour washed her out. She returned it. The brand lost ₹800 and a customer. And never knew why."</p>
+      </div>
+    </div>
+    <div class="story-card">
+      <span class="story-number">02</span>
+      <div>
+        <span class="story-name">Arjun — The Shirt That Never Fit</span>
+        <p class="story-text">"Ordered a premium shirt. The shoulders were off. Returned it. The brand had no idea which size was failing — or why."</p>
+      </div>
+    </div>
+    <div class="story-card">
+      <span class="story-number">03</span>
+      <div>
+        <span class="story-name">Meena — The Cart Abandoned</span>
+        <p class="story-text">"She wanted the kurta. Wasn't sure about the size. Left the page. The brand never knew she was there."</p>
+      </div>
+    </div>
+    <div class="story-card">
+      <span class="story-number">04</span>
+      <div>
+        <span class="story-name">The Founder — Invisible Craftsmanship</span>
+        <p class="story-text">"Her handloom sarees are extraordinary. But photographed on a plastic mannequin — they look like nothing. Her brand is invisible."</p>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- ── SOLUTION ────────────────────────────────────── -->
+<section class="solution" id="solution">
+  <div class="solution-inner">
+    <span class="section-tag reveal">The Platform</span>
+    <h2 class="section-headline reveal">One platform.<br><em>The complete journey.</em></h2>
+    <p class="section-body reveal">Dhrivy understands your customer before purchase, during purchase, and after purchase. No other platform in Indian fashion does all three.</p>
+ 
+    <div class="solution-grid">
+      <!-- Card 1 -->
+      <div class="solution-card reveal">
+        <span class="card-phase">Layer 01 — Now</span>
+        <h3 class="card-title">Style Assistant<br>+ Virtual Try-On</h3>
+        <p class="card-body">Your customer types what they want. Dhrivy finds it in your catalogue. They try it on using their own photo — in 30 seconds. No app. No friction.</p>
+        <ul class="card-features">
+          <li>Natural language product discovery</li>
+          <li>Virtual try-on in under 30 seconds</li>
+          <li>Works on any D2C website</li>
+          <li>One JavaScript snippet to integrate</li>
+          <li>Indian skin tones and body types optimised</li>
+        </ul>
+      </div>
+ 
+      <!-- Card 2 -->
+      <div class="solution-card reveal">
+        <span class="card-phase">Layer 02 — Phase 2</span>
+        <h3 class="card-title">Conversion<br>Intelligence</h3>
+        <p class="card-body">Ask your data anything. "Which product had the most try-ons this week?" "Why are customers dropping off?" Real answers. Instantly.</p>
+        <ul class="card-features">
+          <li>Talk to Data — plain language analytics</li>
+          <li>Try-on to purchase conversion tracking</li>
+          <li>Size and style abandonment insights</li>
+          <li>Voice of Customer sentiment analysis</li>
+          <li>Post-purchase intelligence dashboard</li>
+        </ul>
+      </div>
+ 
+      <!-- Card 3 -->
+      <div class="solution-card reveal">
+        <span class="card-phase">Layer 03 — Phase 3</span>
+        <h3 class="card-title">AI Fashion<br>Content</h3>
+        <p class="card-body">Upload your catalogue. Dhrivy generates your lookbook — diverse Indian models, real skin tones, real body types. No photographer. No studio.</p>
+        <ul class="card-features">
+          <li>AI-generated lookbooks and reels</li>
+          <li>Diverse Indian model representation</li>
+          <li>Campaign content at zero shoot cost</li>
+          <li>Sovereign infrastructure — data stays in India</li>
+          <li>DPDP compliant by design</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- ── BELIEF ───────────────────────────────────────── -->
+<section class="belief">
+  <p class="belief-quote reveal">
+    "We don't just connect brands to customers.<br>
+    We help them <em>understand each other</em> —<br>
+    so fashion stops being a gamble<br>
+    and starts being a conversation."
+  </p>
+  <span class="belief-attr reveal">Yoga · Founder, Dhrivy.ai · Chennai, India</span>
+</section>
+ 
+<!-- ── PILOT ────────────────────────────────────────── -->
+<section class="pilot" id="pilot">
+  <div class="pilot-left">
+    <span class="section-tag">Pilot Program</span>
+    <h2 class="section-headline">60 days.<br>Free.<br>Zero risk.</h2>
+    <p class="section-body" style="margin-top: 24px;">
+      We're onboarding our first cohort of Indian D2C fashion brands. You get the full platform — completely free for 60 days. We get honest feedback.
+    </p>
+ 
+    <div class="pilot-offer">
+      <div class="offer-item">
+        <div class="offer-check"></div>
+        <p class="offer-text"><strong>Full Dhrivy Growth Plan</strong> — Style Assistant + VTON embedded on your website</p>
+      </div>
+      <div class="offer-item">
+        <div class="offer-check"></div>
+        <p class="offer-text"><strong>Up to 2,000 try-ons</strong> per month — real customers, real data</p>
+      </div>
+      <div class="offer-item">
+        <div class="offer-check"></div>
+        <p class="offer-text"><strong>Analytics dashboard</strong> — see exactly what's working</p>
+      </div>
+      <div class="offer-item">
+        <div class="offer-check"></div>
+        <p class="offer-text"><strong>Dedicated integration support</strong> — we set it up for you</p>
+      </div>
+      <div class="offer-item">
+        <div class="offer-check"></div>
+        <p class="offer-text">Worth <strong>₹70,000</strong> — yours at zero cost for 60 days</p>
+      </div>
+    </div>
+  </div>
+ 
+  <div class="pilot-right">
+    <span class="section-tag">Get Started</span>
+    <h2 class="section-headline" style="font-size: 36px;">Request your<br><em>free pilot.</em></h2>
+    <p class="section-body" style="margin-top: 16px;">Tell us about your brand. We'll reach out within 24 hours to schedule a demo.</p>
+ 
+    <form class="contact-form" onsubmit="handleSubmit(event)">
+      <div class="form-field">
+        <label class="form-label">Your Name</label>
+        <input type="text" class="form-input" placeholder="Anand Kumar" required>
+      </div>
+      <div class="form-field">
+        <label class="form-label">Brand Name</label>
+        <input type="text" class="form-input" placeholder="Your D2C Fashion Brand" required>
+      </div>
+      <div class="form-field">
+        <label class="form-label">Email Address</label>
+        <input type="email" class="form-input" placeholder="you@yourbrand.com" required>
+      </div>
+      <div class="form-field">
+        <label class="form-label">Website or Instagram</label>
+        <input type="text" class="form-input" placeholder="yourbrand.com or @yourbrand">
+      </div>
+      <button type="submit" class="form-submit">Request Free Pilot →</button>
+    </form>
+ 
+    <div class="direct-contact">
+      <p class="contact-line">Email: <a href="mailto:yoga@dhrivy.ai">yoga@dhrivy.ai</a></p>
+      <p class="contact-line">LinkedIn: <a href="https://linkedin.com/company/dhrivy-ai" target="_blank">linkedin.com/company/dhrivy-ai</a></p>
+      <p class="contact-line">Based in: <a href="#">Chennai, India</a></p>
+    </div>
+  </div>
+</section>
+ 
+<!-- ── FOOTER ──────────────────────────────────────── -->
+<footer>
+  <div>
+    <p class="footer-brand">Dhrivy<span>.ai</span></p>
+    <p class="footer-tagline" style="margin-top: 6px;">Where Fashion Feels Right</p>
+  </div>
+  <p class="footer-tagline">© 2026 Dhrivy Technology Pvt Ltd · Chennai, India</p>
+  <ul class="footer-links">
+    <li><a href="#problem">Problem</a></li>
+    <li><a href="#solution">Platform</a></li>
+    <li><a href="#pilot">Pilot</a></li>
+    <li><a href="mailto:yoga@dhrivy.ai">Contact</a></li>
+  </ul>
+</footer>
+ 
+<script>
+// ── Custom cursor
+const cursor = document.getElementById('cursor');
+const cursorRing = document.getElementById('cursorRing');
+let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
+ 
+document.addEventListener('mousemove', e => {
+  mouseX = e.clientX; mouseY = e.clientY;
+  cursor.style.left = mouseX + 'px';
+  cursor.style.top = mouseY + 'px';
+});
+ 
+function animateRing() {
+  ringX += (mouseX - ringX) * 0.12;
+  ringY += (mouseY - ringY) * 0.12;
+  cursorRing.style.left = ringX + 'px';
+  cursorRing.style.top = ringY + 'px';
+  requestAnimationFrame(animateRing);
+}
+animateRing();
+ 
+// ── Nav scroll
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+});
+ 
+// ── Scroll reveal
+const reveals = document.querySelectorAll('.reveal, .story-card');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1 });
+reveals.forEach(el => observer.observe(el));
+ 
+// ── Form submit
+function handleSubmit(e) {
+  e.preventDefault();
+  const btn = e.target.querySelector('.form-submit');
+  btn.textContent = 'Request Sent ✓';
+  btn.style.background = '#16A34A';
+  btn.disabled = true;
+  setTimeout(() => {
+    btn.textContent = "We'll be in touch within 24 hours →";
+  }, 1500);
+}
+ 
+// ── Smooth anchor scroll
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+</script>
+</body>
+</html>
+ 

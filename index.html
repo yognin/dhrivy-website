@@ -3,1252 +3,513 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Dhrivy AI — AI-powered FashionTech platform for Indian D2C brands. Virtual Try-On, Voice of Customer Intelligence, and AI Content Generation.">
-<meta name="keywords" content="virtual try-on, Indian fashion, D2C brands, AI fashion, FashionTech, VTON India, Dhrivy AI">
+<meta name="description" content="Dhrivy AI — Virtual Try-On for Indian D2C fashion brands. Let your customers see themselves before they buy.">
 <meta property="og:title" content="Dhrivy AI — Where Fashion Feels Right">
-<meta property="og:description" content="AI-powered Virtual Try-On for Indian D2C fashion brands. Let your customers see themselves before they buy.">
+<meta property="og:description" content="AI-powered Virtual Try-On for Indian D2C fashion brands.">
 <meta property="og:url" content="https://dhrivy.ai">
 <title>Dhrivy AI — Where Fashion Feels Right</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@200;300;400;500;600&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500;600&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
 <style>
-*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-
-:root {
-  --earth-deep:   #2C1A0E;
-  --earth-brown:  #8B5E3C;
-  --earth-warm:   #C49A6C;
-  --earth-sand:   #E8D5B7;
-  --earth-cream:  #FAF6F0;
-  --gold:         #C9973A;
-  --gold-light:   #E8C97A;
-  --ink:          #1A1209;
-  --ink-soft:     #3D2B1A;
-  --grey:         #8C7B6B;
-  --grey-light:   #D4C9BC;
-  --white:        #FFFDF9;
-}
-
-html { scroll-behavior: smooth; }
-
-body {
-  background: var(--earth-cream);
-  color: var(--ink);
-  font-family: 'Jost', sans-serif;
-  font-weight: 300;
-  overflow-x: hidden;
-  cursor: auto;
-}
-
-/* Custom cursor */
-.cursor {
-  position: fixed;
-  width: 8px; height: 8px;
-  background: var(--gold);
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 9999;
-  transition: transform 0.15s ease;
-  transform: translate(-50%, -50%);
-}
-.cursor-ring {
-  position: fixed;
-  width: 32px; height: 32px;
-  border: 1px solid rgba(201,151,58,0.4);
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 9998;
-  transition: transform 0.4s ease, width 0.3s, height 0.3s;
-  transform: translate(-50%, -50%);
-}
-a:hover ~ .cursor-ring, button:hover ~ .cursor-ring { width: 48px; height: 48px; }
-
-/* ── NAVIGATION ─────────────────────────────────── */
-nav {
-  position: fixed;
-  top: 0; left: 0; right: 0;
-  z-index: 100;
-  padding: 24px 60px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  mix-blend-mode: normal;
-  transition: background 0.4s ease, padding 0.4s ease;
-}
-nav.scrolled {
-  background: rgba(250,246,240,0.95);
-  backdrop-filter: blur(12px);
-  padding: 16px 60px;
-  border-bottom: 1px solid var(--earth-sand);
-}
-
-.nav-logo {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  text-decoration: none;
-}
-.nav-logo-text {
-  font-family: 'Cormorant Garamond', serif;
-  font-weight: 500;
-  font-size: 22px;
-  color: var(--earth-deep);
-  letter-spacing: 0.05em;
-}
-.nav-logo-text span { color: var(--gold); }
-
-.nav-links {
-  display: flex;
-  gap: 40px;
-  list-style: none;
-}
-.nav-links a {
-  font-size: 11px;
-  letter-spacing: 0.25em;
-  text-transform: uppercase;
-  color: var(--grey);
-  text-decoration: none;
-  transition: color 0.3s;
-  font-weight: 400;
-}
-.nav-links a:hover { color: var(--earth-brown); }
-
-.nav-cta {
-  font-size: 11px;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--white);
-  background: var(--earth-brown);
-  border: none;
-  padding: 12px 28px;
-  cursor: none;
-  transition: background 0.3s, transform 0.2s;
-  font-family: 'Jost', sans-serif;
-  font-weight: 500;
-  text-decoration: none;
-}
-.nav-cta:hover { background: var(--earth-deep); transform: translateY(-1px); }
-
-/* ── HERO ───────────────────────────────────────── */
-.hero {
-  min-height: 100vh;
-  background: var(--earth-deep);
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  position: relative;
-  overflow: hidden;
-}
-
-/* Grain texture */
-.hero::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
-  pointer-events: none;
-  z-index: 1;
-}
-
-/* Radial glow */
-.hero::after {
-  content: '';
-  position: absolute;
-  top: -20%; left: -10%;
-  width: 70%; height: 130%;
-  background: radial-gradient(ellipse, rgba(139,94,60,0.12) 0%, transparent 60%);
-  pointer-events: none;
-  z-index: 1;
-}
-
-.hero-left {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: 140px 80px 80px;
-  position: relative;
-  z-index: 2;
-}
-
-.hero-eyebrow {
-  font-size: 10px;
-  letter-spacing: 0.45em;
-  text-transform: uppercase;
-  color: var(--gold);
-  margin-bottom: 32px;
-  opacity: 0;
-  animation: fadeUp 0.8s ease 0.3s forwards;
-  font-weight: 500;
-}
-
-.hero-headline {
-  font-family: 'DM Serif Display', serif;
-  font-size: clamp(48px, 5vw, 76px);
-  line-height: 1.05;
-  color: var(--earth-cream);
-  margin-bottom: 12px;
-  opacity: 0;
-  animation: fadeUp 0.8s ease 0.5s forwards;
-}
-
-.hero-headline em {
-  font-style: italic;
-  color: var(--gold);
-  display: block;
-}
-
-.hero-sub {
-  font-family: 'Cormorant Garamond', serif;
-  font-style: italic;
-  font-size: 22px;
-  color: var(--earth-warm);
-  margin-bottom: 48px;
-  opacity: 0;
-  animation: fadeUp 0.8s ease 0.7s forwards;
-  font-weight: 300;
-}
-
-.hero-body {
-  font-size: 15px;
-  line-height: 1.8;
-  color: rgba(250,246,240,0.6);
-  max-width: 420px;
-  margin-bottom: 56px;
-  opacity: 0;
-  animation: fadeUp 0.8s ease 0.9s forwards;
-}
-
-.hero-actions {
-  display: flex;
-  gap: 20px;
-  align-items: center;
-  opacity: 0;
-  animation: fadeUp 0.8s ease 1.1s forwards;
-}
-
-.btn-primary {
-  display: inline-block;
-  padding: 18px 40px;
-  background: var(--gold);
-  color: var(--earth-deep);
-  font-size: 11px;
-  letter-spacing: 0.25em;
-  text-transform: uppercase;
-  font-weight: 600;
-  text-decoration: none;
-  transition: background 0.3s, transform 0.2s;
-  font-family: 'Jost', sans-serif;
-}
-.btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
-
-.btn-secondary {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  color: var(--earth-sand);
-  font-size: 12px;
-  letter-spacing: 0.15em;
-  text-decoration: none;
-  transition: color 0.3s;
-  font-family: 'Jost', sans-serif;
-}
-.btn-secondary::after {
-  content: '→';
-  transition: transform 0.3s;
-}
-.btn-secondary:hover { color: var(--gold); }
-.btn-secondary:hover::after { transform: translateX(4px); }
-
-.hero-right {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  opacity: 0;
-  animation: fadeIn 1.2s ease 0.8s forwards;
-}
-
-/* The Convergence Icon — Large */
-.hero-icon-wrap {
-  position: relative;
-}
-
-.hero-icon-wrap::before {
-  content: '';
-  position: absolute;
-  top: 50%; left: 50%;
-  transform: translate(-50%, -50%);
-  width: 320px; height: 320px;
-  border-radius: 50%;
-  border: 1px solid rgba(201,151,58,0.08);
-  animation: pulse 4s ease-in-out infinite;
-}
-.hero-icon-wrap::after {
-  content: '';
-  position: absolute;
-  top: 50%; left: 50%;
-  transform: translate(-50%, -50%);
-  width: 440px; height: 440px;
-  border-radius: 50%;
-  border: 1px solid rgba(201,151,58,0.04);
-  animation: pulse 4s ease-in-out infinite 1s;
-}
-
-@keyframes pulse {
-  0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
-  50% { transform: translate(-50%, -50%) scale(1.05); opacity: 0.6; }
-}
-
-/* Hero stat strip */
-.hero-stats {
-  position: absolute;
-  bottom: 0; left: 0; right: 0;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  border-top: 1px solid rgba(255,255,255,0.06);
-  z-index: 2;
-  opacity: 0;
-  animation: fadeUp 0.8s ease 1.3s forwards;
-}
-
-.hero-stat {
-  padding: 28px 40px;
-  border-right: 1px solid rgba(255,255,255,0.06);
-}
-.hero-stat:last-child { border-right: none; }
-
-.stat-value {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 32px;
-  font-weight: 300;
-  color: var(--gold);
-  display: block;
-  margin-bottom: 4px;
-}
-.stat-label {
-  font-size: 10px;
-  letter-spacing: 0.25em;
-  text-transform: uppercase;
-  color: rgba(250,246,240,0.4);
-  font-weight: 400;
-}
-
-/* ── SECTION SHARED ─────────────────────────────── */
-section { padding: 120px 60px; }
-
-.section-tag {
-  font-size: 9px;
-  letter-spacing: 0.45em;
-  text-transform: uppercase;
-  color: var(--gold);
-  font-weight: 500;
-  margin-bottom: 20px;
-  display: block;
-}
-
-.section-headline {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(36px, 4vw, 56px);
-  font-weight: 300;
-  line-height: 1.1;
-  color: var(--earth-deep);
-  margin-bottom: 24px;
-}
-
-.section-headline em {
-  font-style: italic;
-  color: var(--earth-brown);
-}
-
-.section-body {
-  font-size: 16px;
-  line-height: 1.8;
-  color: var(--grey);
-  max-width: 560px;
-}
-
-/* ── PROBLEM SECTION ────────────────────────────── */
-.problem {
-  background: var(--white);
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 80px;
-  align-items: center;
-}
-
-.problem-stories {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-}
-
-.story-card {
-  padding: 32px 0;
-  border-bottom: 1px solid var(--earth-sand);
-  display: grid;
-  grid-template-columns: 48px 1fr;
-  gap: 20px;
-  align-items: start;
-  opacity: 1;
-  transform: translateX(0);
-  transition: opacity 0.6s ease, transform 0.6s ease;
-}
-.story-card.visible { opacity: 1; transform: translateX(0); }
-.story-card:first-child { border-top: 1px solid var(--earth-sand); }
-
-.story-number {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 13px;
-  color: var(--gold);
-  font-weight: 300;
-  letter-spacing: 0.1em;
-  padding-top: 4px;
-}
-
-.story-name {
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--earth-brown);
-  letter-spacing: 0.05em;
-  margin-bottom: 8px;
-  text-transform: uppercase;
-  font-size: 10px;
-  letter-spacing: 0.25em;
-}
-
-.story-text {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 18px;
-  font-style: italic;
-  color: var(--ink-soft);
-  line-height: 1.5;
-  font-weight: 300;
-}
-
-/* ── SOLUTION SECTION ───────────────────────────── */
-.solution {
-  background: var(--earth-cream);
-}
-
-.solution-inner {
-  max-width: 1200px;
-  margin: 0 auto;
-}
-
-.solution-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 2px;
-  margin-top: 80px;
-}
-
-.solution-card {
-  background: var(--white);
-  padding: 48px 40px;
-  position: relative;
-  overflow: hidden;
-  transition: transform 0.3s ease;
-}
-.solution-card:hover { transform: translateY(-4px); }
-.solution-card::before {
-  content: '';
-  position: absolute;
-  top: 0; left: 0; right: 0;
-  height: 3px;
-  background: var(--gold);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.4s ease;
-}
-.solution-card:hover::before { transform: scaleX(1); }
-
-.card-phase {
-  font-size: 9px;
-  letter-spacing: 0.4em;
-  text-transform: uppercase;
-  color: var(--gold);
-  font-weight: 500;
-  margin-bottom: 20px;
-  display: block;
-}
-
-.card-title {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 26px;
-  font-weight: 400;
-  color: var(--earth-deep);
-  margin-bottom: 16px;
-  line-height: 1.2;
-}
-
-.card-body {
-  font-size: 14px;
-  line-height: 1.8;
-  color: var(--grey);
-  margin-bottom: 32px;
-}
-
-.card-features {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.card-features li {
-  font-size: 13px;
-  color: var(--ink-soft);
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  line-height: 1.5;
-}
-.card-features li::before {
-  content: '';
-  width: 16px; height: 1px;
-  background: var(--gold);
-  flex-shrink: 0;
-  margin-top: 9px;
-}
-
-/* ── BELIEF SECTION ─────────────────────────────── */
-.belief {
-  background: var(--earth-deep);
-  text-align: center;
-  position: relative;
-  overflow: hidden;
-  padding: 140px 60px;
-}
-
-.belief::before {
-  content: '';
-  position: absolute;
-  top: 50%; left: 50%;
-  transform: translate(-50%, -50%);
-  width: 600px; height: 600px;
-  border-radius: 50%;
-  border: 1px solid rgba(201,151,58,0.06);
-  pointer-events: none;
-}
-
-.belief-quote {
-  font-family: 'Cormorant Garamond', serif;
-  font-style: italic;
-  font-weight: 300;
-  font-size: clamp(24px, 3vw, 40px);
-  line-height: 1.5;
-  color: var(--earth-cream);
-  max-width: 800px;
-  margin: 0 auto 40px;
-  position: relative;
-  z-index: 1;
-}
-
-.belief-quote em { color: var(--gold); font-style: normal; }
-
-.belief-attr {
-  font-size: 10px;
-  letter-spacing: 0.4em;
-  text-transform: uppercase;
-  color: var(--earth-warm);
-  position: relative;
-  z-index: 1;
-  font-weight: 400;
-}
-
-/* ── PILOT SECTION ──────────────────────────────── */
-.pilot {
-  background: var(--white);
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0;
-  padding: 0;
-}
-
-.pilot-left {
-  background: var(--earth-brown);
-  padding: 100px 80px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-
-.pilot-left .section-headline { color: var(--earth-cream); }
-.pilot-left .section-body { color: rgba(250,246,240,0.65); max-width: 400px; }
-.pilot-left .section-tag { color: var(--gold-light); }
-
-.pilot-offer {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-  margin-top: 48px;
-}
-
-.offer-item {
-  padding: 20px 0;
-  border-bottom: 1px solid rgba(255,255,255,0.1);
-  display: flex;
-  align-items: flex-start;
-  gap: 16px;
-}
-.offer-item:first-child { border-top: 1px solid rgba(255,255,255,0.1); }
-
-.offer-check {
-  width: 20px; height: 20px;
-  border-radius: 50%;
-  background: rgba(201,151,58,0.2);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  margin-top: 2px;
-}
-.offer-check::after {
-  content: '';
-  width: 6px; height: 6px;
-  border-radius: 50%;
-  background: var(--gold);
-}
-
-.offer-text {
-  font-size: 15px;
-  color: rgba(250,246,240,0.85);
-  line-height: 1.5;
-}
-.offer-text strong { color: var(--earth-cream); font-weight: 500; }
-
-.pilot-right {
-  padding: 100px 80px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-
-.pilot-right .section-tag { color: var(--gold); }
-
-.contact-form {
-  margin-top: 48px;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.form-field {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.form-label {
-  font-size: 10px;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  color: var(--grey);
-  font-weight: 500;
-}
-
-.form-input {
-  padding: 16px 20px;
-  border: 1px solid var(--earth-sand);
-  background: var(--earth-cream);
-  font-family: 'Jost', sans-serif;
-  font-size: 15px;
-  font-weight: 300;
-  color: var(--ink);
-  outline: none;
-  transition: border-color 0.3s;
-  cursor: text;
-}
-.form-input:focus { border-color: var(--earth-brown); }
-.form-input::placeholder { color: var(--grey-light); }
-
-.form-submit {
-  padding: 18px 40px;
-  background: var(--earth-deep);
-  color: var(--earth-cream);
-  font-family: 'Jost', sans-serif;
-  font-size: 11px;
-  letter-spacing: 0.25em;
-  text-transform: uppercase;
-  font-weight: 500;
-  border: none;
-  cursor: pointer;
-  transition: background 0.3s, transform 0.2s;
-  margin-top: 8px;
-  align-self: flex-start;
-}
-.form-submit:hover { background: var(--earth-brown); transform: translateY(-2px); }
-
-.direct-contact {
-  margin-top: 32px;
-  padding-top: 32px;
-  border-top: 1px solid var(--earth-sand);
-}
-
-.contact-line {
-  font-size: 13px;
-  color: var(--grey);
-  margin-bottom: 8px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.contact-line a {
-  color: var(--earth-brown);
-  text-decoration: none;
-  font-weight: 400;
-  transition: color 0.3s;
-}
-.contact-line a:hover { color: var(--gold); }
-.contact-line::before {
-  content: '';
-  width: 16px; height: 1px;
-  background: var(--gold);
-  flex-shrink: 0;
-}
-
-/* ── FOOTER ─────────────────────────────────────── */
-footer {
-  background: var(--earth-deep);
-  padding: 48px 60px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-top: 1px solid rgba(255,255,255,0.04);
-}
-
-.footer-brand {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 18px;
-  color: var(--earth-cream);
-  font-weight: 400;
-  letter-spacing: 0.05em;
-}
-.footer-brand span { color: var(--gold); }
-
-.footer-tagline {
-  font-size: 11px;
-  letter-spacing: 0.25em;
-  text-transform: uppercase;
-  color: rgba(250,246,240,0.3);
-  font-weight: 300;
-}
-
-.footer-links {
-  display: flex;
-  gap: 32px;
-  list-style: none;
-}
-.footer-links a {
-  font-size: 11px;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: rgba(250,246,240,0.35);
-  text-decoration: none;
-  transition: color 0.3s;
-  font-weight: 400;
-}
-.footer-links a:hover { color: var(--gold); }
-
-/* ── ANIMATIONS ─────────────────────────────────── */
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(24px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to   { opacity: 1; }
-}
-@keyframes drawLine {
-  from { stroke-dashoffset: 800; }
-  to   { stroke-dashoffset: 0; }
-}
-
-.reveal {
-  opacity: 1;
-  transform: translateY(0);
-  transition: opacity 0.7s ease, transform 0.7s ease;
-}
-.reveal.animate-hidden {
-  opacity: 0;
-  transform: translateY(32px);
-}
-.reveal.visible { opacity: 1; transform: translateY(0); }
-
-/* ── RESPONSIVE ─────────────────────────────────── */
-@media (max-width: 900px) {
-
-  /* Navigation */
-  nav { padding: 16px 20px; }
-  nav.scrolled { padding: 12px 20px; }
-  .nav-links { display: none; }
-  .nav-cta { padding: 10px 16px; font-size: 10px; letter-spacing: 0.15em; }
-
-  /* Hero */
-  .hero { grid-template-columns: 1fr; min-height: auto; padding-bottom: 0; }
-  .hero-right { display: none; }
-  .hero-left { padding: 96px 24px 140px; }
-  .hero-eyebrow { font-size: 9px; letter-spacing: 0.28em; margin-bottom: 20px; }
-  .hero-headline { font-size: 36px; line-height: 1.05; margin-bottom: 10px; }
-  .hero-sub { font-size: 17px; margin-bottom: 20px; }
-  .hero-body { font-size: 14px; line-height: 1.7; margin-bottom: 32px; max-width: 100%; }
-  .hero-actions { flex-direction: column; align-items: stretch; gap: 12px; }
-  .btn-primary { padding: 16px 24px; font-size: 11px; text-align: center; }
-  .btn-secondary { justify-content: center; }
-
-  /* Hero stats — clean vertical stack, no overflow */
-  .hero-stats {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    border-top: 1px solid rgba(255,255,255,0.08);
-  }
-  .hero-stat {
-    padding: 18px 24px;
-    border-right: none;
-    border-bottom: 1px solid rgba(255,255,255,0.06);
-    display: flex;
-    align-items: center;
-    gap: 16px;
-  }
-  .hero-stat:last-child { border-bottom: none; }
-  .stat-value { font-size: 24px; margin-bottom: 0; flex-shrink: 0; }
-  .stat-label { font-size: 11px; letter-spacing: 0.15em; }
-
-  /* Sections */
-  section { padding: 60px 24px; }
-
-  /* Section typography */
-  .section-tag { font-size: 9px; }
-  .section-headline { font-size: 30px; }
-  .section-body { font-size: 14px; max-width: 100%; }
-
-  /* Problem */
-  .problem { grid-template-columns: 1fr; gap: 40px; padding: 60px 24px; }
-  .story-card { grid-template-columns: 32px 1fr; gap: 12px; padding: 20px 0; }
-  .story-name { font-size: 9px; }
-  .story-text { font-size: 16px; }
-
-  /* Solution */
-  .solution { padding: 60px 24px; }
-  .solution-grid { grid-template-columns: 1fr; margin-top: 40px; gap: 2px; }
-  .solution-card { padding: 32px 24px; }
-  .card-phase { font-size: 9px; }
-  .card-title { font-size: 22px; }
-  .card-body { font-size: 13px; margin-bottom: 24px; }
-  .card-features li { font-size: 12px; }
-
-  /* Belief */
-  .belief { padding: 80px 24px; }
-  .belief-quote { font-size: 20px; line-height: 1.5; }
-  .belief-attr { font-size: 9px; letter-spacing: 0.25em; }
-
-  /* Pilot */
-  .pilot { grid-template-columns: 1fr; padding: 0; }
-  .pilot-left { padding: 60px 24px; }
-  .pilot-right { padding: 60px 24px; }
-  .pilot-left .section-headline { font-size: 36px; }
-  .offer-item { padding: 16px 0; }
-  .offer-text { font-size: 14px; }
-  .contact-form { margin-top: 32px; gap: 14px; }
-  .form-label { font-size: 9px; }
-  .form-input { font-size: 15px; padding: 14px 16px; }
-  .form-submit {
-    padding: 16px 24px;
-    font-size: 11px;
-    width: 100%;
-    text-align: center;
-    align-self: stretch;
-  }
-  .direct-contact { margin-top: 24px; padding-top: 24px; }
-  .contact-line { font-size: 12px; flex-wrap: wrap; }
-
-  /* Footer */
-  footer {
-    flex-direction: column;
-    gap: 20px;
-    text-align: center;
-    padding: 40px 24px;
-  }
-  .footer-brand { font-size: 16px; }
-  .footer-links {
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 16px;
-  }
-  .footer-tagline { font-size: 10px; }
-}
-
-/* Extra small phones — 375px and below */
-@media (max-width: 400px) {
-  .hero-left { padding: 88px 16px 130px; }
-  .hero-headline { font-size: 30px; }
-  .hero-sub { font-size: 16px; }
-  section { padding: 48px 16px; }
-  .problem { padding: 48px 16px; }
-  .solution { padding: 48px 16px; }
-  .pilot-left, .pilot-right { padding: 48px 16px; }
-  footer { padding: 32px 16px; }
-  .stat-value { font-size: 20px; }
-  .stat-label { font-size: 10px; }
-  .belief-quote { font-size: 18px; }
-  .section-headline { font-size: 26px; }
-  .belief { padding: 60px 16px; }
-}
-
-/* Hide custom cursor on touch devices */
-@media (hover: none) {
-  .cursor, .cursor-ring { display: none; }
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{--deep:#2C1A0E;--brown:#8B5E3C;--warm:#C49A6C;--sand:#E8D5B7;--cream:#FAF6F0;--gold:#C9973A;--ink:#1A1209;--grey:#6B5744;--white:#FFFDF9}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--ink);font-family:'Jost',sans-serif;font-weight:300;overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:20px 48px;display:flex;justify-content:space-between;align-items:center;transition:all 0.4s}
+nav.scrolled{background:rgba(250,246,240,0.97);backdrop-filter:blur(12px);padding:14px 48px;border-bottom:1px solid var(--sand)}
+.nav-logo{display:flex;align-items:center;text-decoration:none}
+.nav-logo-text{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:400;color:var(--white);letter-spacing:0.1em;transition:color 0.4s;line-height:1}
+nav.scrolled .nav-logo-text{color:var(--deep)}
+.nav-logo-text span{color:var(--gold);font-weight:300;font-size:28px;letter-spacing:0.05em}
+.nav-links{display:flex;gap:36px;list-style:none}
+.nav-links a{font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:rgba(255,255,255,0.75);text-decoration:none;transition:color 0.3s;font-weight:400}
+nav.scrolled .nav-links a{color:var(--grey)}
+.nav-links a:hover{color:var(--gold)}
+.nav-cta{font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--deep);background:var(--gold);padding:11px 26px;text-decoration:none;font-weight:600;transition:all 0.3s;font-family:'Jost',sans-serif}
+.nav-cta:hover{background:var(--warm);transform:translateY(-1px)}
+
+/* HERO */
+.hero{background:var(--deep);display:flex;flex-direction:column;justify-content:flex-start;padding:140px 48px 0;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:radial-gradient(ellipse at 25% 50%,rgba(139,94,60,0.18) 0%,transparent 55%);pointer-events:none}
+.hero-content{position:relative;z-index:2;max-width:700px}
+.hero-tag{display:inline-block;font-size:10px;letter-spacing:0.4em;text-transform:uppercase;color:var(--gold);font-weight:500;margin-bottom:28px;background:rgba(201,151,58,0.1);padding:6px 16px;border:1px solid rgba(201,151,58,0.2)}
+.hero-title{font-family:'DM Serif Display',serif;font-size:clamp(42px,6vw,78px);line-height:1.02;color:var(--white);margin-bottom:6px}
+.hero-title em{color:var(--gold);font-style:italic;display:block}
+.hero-sub{font-family:'Cormorant Garamond',serif;font-size:22px;font-style:italic;font-weight:300;color:var(--warm);margin-bottom:16px}
+.hero-desc{font-size:16px;line-height:1.8;color:rgba(255,255,255,0.65);max-width:500px;margin-bottom:32px}
+.hero-btns{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.btn-gold{display:inline-block;padding:16px 36px;background:var(--gold);color:var(--deep);font-size:11px;letter-spacing:0.22em;text-transform:uppercase;font-weight:600;text-decoration:none;font-family:'Jost',sans-serif;transition:all 0.3s}
+.btn-gold:hover{background:var(--warm);transform:translateY(-2px)}
+.btn-ghost{display:inline-flex;align-items:center;gap:8px;color:rgba(255,255,255,0.7);font-size:13px;text-decoration:none;font-family:'Jost',sans-serif;transition:color 0.3s;letter-spacing:0.05em}
+.btn-ghost:hover{color:var(--gold)}
+.btn-ghost::after{content:'→';transition:transform 0.3s}
+.btn-ghost:hover::after{transform:translateX(4px)}
+
+/* HERO VISUAL ELEMENTS */
+.hero-visual{position:absolute;top:0;right:0;bottom:0;width:50%;z-index:1;overflow:hidden;pointer-events:none}
+
+/* Animated fashion thread lines */
+.thread{position:absolute;background:linear-gradient(90deg,transparent,rgba(201,151,58,0.2),rgba(250,246,240,0.06),transparent);height:1px}
+.thread-1{top:22%;width:65%;right:0;animation:threadSlide 9s ease-in-out infinite}
+.thread-2{top:36%;width:50%;right:0;animation:threadSlide 11s ease-in-out infinite 1.5s}
+.thread-3{top:55%;width:50%;right:-5%;animation:threadSlide 7s ease-in-out infinite 1s}
+.thread-4{top:72%;width:70%;right:-15%;animation:threadSlide 9s ease-in-out infinite 3s}
+@keyframes threadSlide{0%,100%{opacity:0.3;transform:translateX(0)}50%{opacity:0.8;transform:translateX(-20px)}}
+
+/* Thread lines — fashion motion */
+.thread-3{top:55%;width:50%;right:0;animation:threadSlide 7s ease-in-out infinite 1s}
+.thread-4{top:72%;width:70%;right:0;animation:threadSlide 9s ease-in-out infinite 3s}
+.thread-5{top:85%;width:40%;right:0;animation:threadSlide 11s ease-in-out infinite 2s}
+@keyframes threadSlide{0%,100%{opacity:0.35;transform:translateX(0)}50%{opacity:0.9;transform:translateX(-14px)}}
+
+/* Fashion fabric texture */
+.fabric{position:absolute;top:0;left:0;right:0;bottom:0;opacity:0.025;background-image:repeating-linear-gradient(45deg,#C9973A 0,#C9973A 1px,transparent 0,transparent 50%);background-size:22px 22px}
+
+/* Vertical gold accent line */
+.fashion-line{position:absolute;right:30%;top:6%;bottom:6%;width:1px;background:linear-gradient(to bottom,transparent,rgba(201,151,58,0.2),rgba(201,151,58,0.08),transparent)}
+
+/* ── FASHION WORD REEL — vertical column, right side, sequential ── */
+/* Fixed position — all words appear in same spot, one at a time */
+/* Eyes stay still — no strain — word comes to the eye, not eye to word */
+.word-reel{
+  position:absolute;
+  right:10%;
+  top:50%;
+  transform:translateY(-50%);
+  z-index:3;
+  text-align:right;
+  pointer-events:none;
+}
+.reel-word{
+  display:block;
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  font-size:15px;
+  letter-spacing:0.2em;
+  color:var(--gold);
+  opacity:0;
+  position:absolute;
+  right:0;
+  top:0;
+  white-space:nowrap;
+}
+
+/* Sequential — each word appears for 3s, then next word takes over */
+/* Total cycle = 5 words × 5s each = 25s loop */
+/* Each word: fade in (0.6s) → hold (2.8s) → fade out (0.6s) */
+.rw-1{animation:reelShow 25s ease-in-out infinite 0s}
+.rw-2{animation:reelShow 25s ease-in-out infinite 5s}
+.rw-3{animation:reelShow 25s ease-in-out infinite 10s}
+.rw-4{animation:reelShow 25s ease-in-out infinite 15s}
+.rw-5{animation:reelShow 25s ease-in-out infinite 20s}
+
+@keyframes reelShow{
+  0%{opacity:0;transform:translateY(8px)}
+  4%{opacity:0;transform:translateY(8px)}
+  8%{opacity:0.9;transform:translateY(0)}
+  16%{opacity:0.9;transform:translateY(0)}
+  20%{opacity:0;transform:translateY(-8px)}
+  100%{opacity:0;transform:translateY(8px)}
+}
+
+/* Social media sidebar */
+.social-bar{position:fixed;right:16px;top:50%;transform:translateY(-50%);z-index:50;display:flex;flex-direction:column;gap:8px;align-items:center}
+.social-link{width:32px;height:32px;border:1px solid rgba(201,151,58,0.2);border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;transition:all 0.3s;background:rgba(44,26,14,0.5);backdrop-filter:blur(8px)}
+.social-link:hover{border-color:var(--gold);background:rgba(201,151,58,0.12);transform:scale(1.1)}
+.social-link svg{width:13px;height:13px;fill:rgba(255,255,255,0.55);transition:fill 0.3s}
+.social-link:hover svg{fill:var(--gold)}
+.social-divider{width:1px;height:20px;background:rgba(201,151,58,0.18)}
+.social-label{font-size:8px;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.2);writing-mode:vertical-rl;font-family:'Jost',sans-serif;font-weight:400}
+
+
+.stats{position:relative;z-index:2;margin-top:40px;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid rgba(255,255,255,0.1)}
+.stat{padding:20px 0;border-right:1px solid rgba(255,255,255,0.08)}
+.stat:last-child{border-right:none}
+.stat-val{font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:400;color:var(--gold);display:block;margin-bottom:4px}
+.stat-lbl{font-size:12px;letter-spacing:0.08em;color:rgba(255,255,255,0.6);font-weight:400;line-height:1.4}
+
+/* SHARED */
+.sec{padding:72px 48px}
+.sec-tag{font-size:10px;letter-spacing:0.4em;text-transform:uppercase;color:var(--gold);font-weight:500;display:block;margin-bottom:16px}
+.sec-title{font-family:'Cormorant Garamond',serif;font-size:clamp(32px,4vw,50px);font-weight:300;line-height:1.1;color:var(--deep);margin-bottom:20px}
+.sec-title em{font-style:italic;color:var(--brown)}
+.sec-body{font-size:16px;line-height:1.8;color:var(--grey);max-width:540px}
+
+/* PROBLEM */
+.problem{background:var(--white)}
+.prob-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start}
+.stories{margin-top:4px}
+.story{padding:24px 0;border-bottom:1px solid var(--sand);display:grid;grid-template-columns:36px 1fr;gap:14px}
+.story:first-child{border-top:1px solid var(--sand)}
+.snum{font-family:'Cormorant Garamond',serif;font-size:14px;color:var(--gold);padding-top:2px}
+.slbl{font-size:9px;letter-spacing:0.28em;text-transform:uppercase;color:var(--brown);font-weight:500;display:block;margin-bottom:8px}
+.squote{font-family:'Cormorant Garamond',serif;font-size:18px;font-style:italic;color:var(--ink);line-height:1.5;font-weight:300}
+
+/* HOW */
+.how{background:var(--cream)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin-top:56px}
+.step{background:var(--white);padding:36px 28px;position:relative;overflow:hidden;transition:transform 0.3s}
+.step:hover{transform:translateY(-4px)}
+.step::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform 0.4s}
+.step:hover::before{transform:scaleX(1)}
+.snum2{font-family:'Cormorant Garamond',serif;font-size:44px;font-weight:300;color:var(--sand);display:block;margin-bottom:14px;line-height:1}
+.stitle{font-size:14px;font-weight:500;color:var(--deep);margin-bottom:10px;line-height:1.3}
+.sbody{font-size:13px;line-height:1.7;color:var(--grey)}
+
+/* BELIEF */
+.belief{background:var(--deep);padding:112px 48px;text-align:center;position:relative;overflow:hidden}
+.belief::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:480px;height:480px;border-radius:50%;border:1px solid rgba(201,151,58,0.06);pointer-events:none}
+.bquote{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;font-size:clamp(20px,3vw,36px);line-height:1.5;color:var(--cream);max-width:740px;margin:0 auto 28px;position:relative;z-index:1}
+.bquote em{color:var(--gold);font-style:normal}
+.battr{font-size:10px;letter-spacing:0.35em;text-transform:uppercase;color:var(--warm);position:relative;z-index:1}
+
+/* PILOT */
+.pilot{background:var(--white);padding:0}
+.pilot-grid{display:grid;grid-template-columns:1fr 1fr}
+.pleft{background:var(--brown);padding:80px 52px;display:flex;flex-direction:column;justify-content:center}
+.pleft .sec-tag{color:rgba(232,213,183,0.65)}
+.pleft .sec-title{color:var(--cream);font-size:clamp(30px,3.5vw,44px)}
+.pleft .sec-body{color:rgba(250,246,240,0.7);margin-bottom:36px}
+.offers{list-style:none;display:flex;flex-direction:column;gap:0}
+.oitem{padding:14px 0;border-bottom:1px solid rgba(255,255,255,0.1);display:flex;align-items:flex-start;gap:12px}
+.oitem:first-child{border-top:1px solid rgba(255,255,255,0.1)}
+.odot{width:16px;height:16px;border-radius:50%;background:rgba(201,151,58,0.2);flex-shrink:0;margin-top:3px;display:flex;align-items:center;justify-content:center}
+.odot::after{content:'';width:5px;height:5px;border-radius:50%;background:var(--gold)}
+.otxt{font-size:14px;color:rgba(250,246,240,0.85);line-height:1.5}
+.otxt strong{color:var(--cream);font-weight:500}
+.pright{padding:80px 52px;display:flex;flex-direction:column;justify-content:center}
+.pright .sec-tag{color:var(--gold)}
+.pright .sec-title{font-size:clamp(26px,3vw,38px)}
+.form{margin-top:32px;display:flex;flex-direction:column;gap:13px}
+.field{display:flex;flex-direction:column;gap:6px}
+.flbl{font-size:9px;letter-spacing:0.32em;text-transform:uppercase;color:var(--grey);font-weight:500}
+.finput{padding:13px 16px;border:1px solid var(--sand);background:var(--cream);font-family:'Jost',sans-serif;font-size:14px;font-weight:300;color:var(--ink);outline:none;transition:border-color 0.3s}
+.finput:focus{border-color:var(--brown)}
+.finput::placeholder{color:#C4B9AF}
+.fsub{padding:15px 28px;background:var(--deep);color:var(--cream);font-family:'Jost',sans-serif;font-size:11px;letter-spacing:0.22em;text-transform:uppercase;font-weight:500;border:none;cursor:pointer;transition:all 0.3s;align-self:flex-start;margin-top:4px}
+.fsub:hover{background:var(--brown);transform:translateY(-2px)}
+.cinfo{margin-top:24px;padding-top:24px;border-top:1px solid var(--sand)}
+.crow{font-size:12px;color:var(--grey);margin-bottom:8px;display:flex;align-items:center;gap:10px}
+.crow::before{content:'';width:12px;height:1px;background:var(--gold);flex-shrink:0}
+.crow a{color:var(--brown);text-decoration:none;transition:color 0.3s}
+.crow a:hover{color:var(--gold)}
+
+/* FOOTER */
+footer{background:var(--deep);padding:36px 48px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(255,255,255,0.05)}
+.fbrand{font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--cream);font-weight:400;letter-spacing:0.1em}
+.fbrand span{color:var(--gold);font-weight:300}
+.fmid{font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.22)}
+.flinks{display:flex;gap:24px;list-style:none}
+.flinks a{font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:rgba(255,255,255,0.28);text-decoration:none;transition:color 0.3s}
+.flinks a:hover{color:var(--gold)}
+
+/* MOBILE */
+@media(max-width:900px){
+  nav{padding:14px 20px}
+  nav.scrolled{padding:12px 20px}
+  .nav-links{display:none}
+  .nav-cta{padding:10px 16px;font-size:10px}
+  .social-bar{display:none}
+  .hero-visual{display:none}
+
+  .hero{padding:80px 24px 0}
+  .hero-title{font-size:36px}
+  .hero-sub{font-size:18px}
+  .hero-desc{font-size:14px;max-width:100%}
+  .hero-btns{flex-direction:column;align-items:stretch}
+  .btn-gold{text-align:center;padding:16px 20px}
+  .btn-ghost{justify-content:center}
+  .stats{display:flex;flex-direction:column;margin-top:28px}
+  .stat{padding:20px 0;border-right:none;border-bottom:1px solid rgba(255,255,255,0.08);display:flex;align-items:center;gap:20px}
+  .stat:last-child{border-bottom:none}
+  .stat-val{font-size:30px;margin-bottom:0;flex-shrink:0;min-width:110px}
+  .stat-lbl{font-size:13px;letter-spacing:0.02em;text-transform:none}
+  .sec{padding:60px 24px}
+  .sec-title{font-size:28px}
+  .prob-grid{grid-template-columns:1fr;gap:40px}
+  .story{grid-template-columns:30px 1fr;gap:10px;padding:18px 0}
+  .squote{font-size:16px}
+  .steps{grid-template-columns:1fr 1fr;gap:2px;margin-top:40px}
+  .step{padding:28px 20px}
+  .snum2{font-size:36px}
+  .belief{padding:72px 24px}
+  .bquote{font-size:20px}
+  .pilot-grid{grid-template-columns:1fr}
+  .pleft,.pright{padding:60px 24px}
+  .fsub{width:100%;text-align:center;align-self:stretch}
+  footer{flex-direction:column;gap:14px;text-align:center;padding:28px 24px}
+  .flinks{flex-wrap:wrap;justify-content:center;gap:14px}
+}
+@media(max-width:480px){
+  .hero-title{font-size:30px}
+  .hero-tag{font-size:9px;letter-spacing:0.25em}
+  .steps{grid-template-columns:1fr}
+  .sec-title{font-size:24px}
+  .bquote{font-size:18px}
+  .stat-val{font-size:26px;min-width:90px}
 }
 </style>
 </head>
 <body>
 
-<!-- Custom cursor -->
-<div class="cursor" id="cursor"></div>
-<div class="cursor-ring" id="cursorRing"></div>
-
-<!-- ── NAVIGATION ──────────────────────────────── -->
 <nav id="nav">
   <a href="#" class="nav-logo">
-    <svg width="32" height="32" viewBox="0 0 72 72" fill="none">
-      <circle cx="36" cy="36" r="33" stroke="#C9973A" stroke-width="0.5" opacity="0.4"/>
-      <path d="M 18 20 C 18 20, 14 28, 14 36 C 14 44, 18 52, 24 56" stroke="#8B5E3C" stroke-width="2.5" stroke-linecap="round" fill="none"/>
-      <path d="M 24 16 C 38 16, 52 24, 54 36 C 56 48, 44 58, 24 58" stroke="#C49A6C" stroke-width="2" stroke-linecap="round" fill="none"/>
-      <circle cx="54" cy="36" r="3.5" fill="#C9973A"/>
-    </svg>
     <span class="nav-logo-text">Dhrivy<span>.ai</span></span>
   </a>
   <ul class="nav-links">
-    <li><a href="#problem">The Problem</a></li>
-    <li><a href="#solution">The Platform</a></li>
-    <li><a href="#pilot">Pilot Program</a></li>
+    <li><a href="#problem">Problem</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#why">Why Dhrivy</a></li>
+    <li><a href="#pilot">Pilot</a></li>
   </ul>
   <a href="#pilot" class="nav-cta">Request Pilot</a>
 </nav>
 
-<!-- ── HERO ───────────────────────────────────────── -->
+<!-- SOCIAL BAR — fixed right side -->
+<div class="social-bar" id="socialBar">
+  <!-- Instagram -->
+  <a href="https://instagram.com/dhrivy.ai" target="_blank" class="social-link" title="Instagram">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+    </svg>
+  </a>
+  <!-- LinkedIn -->
+  <a href="https://linkedin.com/company/dhrivy-ai" target="_blank" class="social-link" title="LinkedIn">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+    </svg>
+  </a>
+  <!-- Twitter/X -->
+  <a href="https://twitter.com/dhrivyai" target="_blank" class="social-link" title="Twitter / X">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.737-8.835L1.254 2.25H8.08l4.253 5.622 5.911-5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+    </svg>
+  </a>
+  <!-- YouTube -->
+  <a href="https://youtube.com/@dhrivyai" target="_blank" class="social-link" title="YouTube">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+    </svg>
+  </a>
+  <div class="social-divider"></div>
+  <span class="social-label">Follow</span>
+</div>
+
 <section class="hero" id="home">
-  <div class="hero-left">
-    <span class="hero-eyebrow">AI-Powered FashionTech · Chennai, India</span>
-    <h1 class="hero-headline">
+
+  <!-- Fashion + AI visual background -->
+  <div class="hero-visual">
+    <!-- Fabric texture -->
+    <div class="fabric"></div>
+
+    <!-- Vertical gold accent — fashion elegance -->
+    <div class="fashion-line"></div>
+
+    <!-- Animated thread lines — fashion fabric motion -->
+    <div class="thread thread-1"></div>
+    <div class="thread thread-2"></div>
+    <div class="thread thread-3"></div>
+    <div class="thread thread-4"></div>
+    <div class="thread thread-5"></div>
+
+    <!-- Fashion word reel — fixed column, sequential, top to bottom -->
+    <!-- One word at a time, same position — like a fashion ticker -->
+    <div class="word-reel">
+      <span class="reel-word rw-1">Kurta · Saree · Lehenga</span>
+      <span class="reel-word rw-2">Style · Fit · Confidence</span>
+      <span class="reel-word rw-3">Try · See · Feel · Buy</span>
+      <span class="reel-word rw-4">Ethnic · Contemporary · D2C</span>
+      <span class="reel-word rw-5">Indian Fashion · Intelligence</span>
+    </div>
+  </div>
+
+  <div class="hero-content">
+    <span class="hero-tag">AI-Powered Virtual Try-On · Built for Indian D2C Brands</span>
+    <h1 class="hero-title">
       Where Fashion
       <em>Feels Right.</em>
     </h1>
-    <p class="hero-sub">Virtual Try-On for Indian D2C Fashion Brands</p>
-    <p class="hero-body">
-      Your customers see themselves in your clothes before they buy.
-      Right fit. Right colour. Right confidence.
-      Fewer returns. Higher conversion. Deeper connection.
-    </p>
-    <div class="hero-actions">
-      <a href="#pilot" class="btn-primary">Request Free Pilot</a>
-      <a href="#solution" class="btn-secondary">See How It Works</a>
+    <p class="hero-sub">Your customers see themselves in your clothes — before they buy.</p>
+    <p class="hero-desc">Fewer returns. Higher conversion. Your brand data stays with you. Embedded directly on your website — no app, no friction, no complexity.</p>
+    <div class="hero-btns">
+      <a href="#pilot" class="btn-gold">Request Free Pilot</a>
+      <a href="#how" class="btn-ghost">See How It Works</a>
     </div>
   </div>
 
-  <div class="hero-right">
-    <div class="hero-icon-wrap">
-      <svg width="280" height="280" viewBox="0 0 280 280" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <!-- Outer rings -->
-        <circle cx="140" cy="140" r="130" stroke="#C9973A" stroke-width="0.5" opacity="0.1"/>
-        <circle cx="140" cy="140" r="100" stroke="#C9973A" stroke-width="0.5" opacity="0.08"/>
-        <circle cx="140" cy="140" r="70" stroke="#C9973A" stroke-width="0.5" opacity="0.06"/>
-
-        <!-- Brand curve — left -->
-        <path d="M 70 78 C 70 78, 54 106, 54 140 C 54 174, 70 202, 94 218"
-          stroke="#8B5E3C" stroke-width="3" stroke-linecap="round" fill="none"
-          stroke-dasharray="800" stroke-dashoffset="800"
-          style="animation: drawLine 2s ease 1s forwards;"/>
-
-        <!-- Customer curve — right arc -->
-        <path d="M 94 62 C 148 62, 202 94, 210 140 C 218 186, 172 226, 94 226"
-          stroke="#C49A6C" stroke-width="2.5" stroke-linecap="round" fill="none"
-          stroke-dasharray="800" stroke-dashoffset="800"
-          style="animation: drawLine 2s ease 1.4s forwards;"/>
-
-        <!-- Inner warmth glow -->
-        <ellipse cx="148" cy="140" rx="52" ry="64" fill="rgba(201,151,58,0.04)"/>
-
-        <!-- Meeting point — the spark -->
-        <circle cx="210" cy="140" r="8" fill="#C9973A" opacity="0"
-          style="animation: fadeIn 0.5s ease 2.8s forwards;"/>
-        <circle cx="210" cy="140" r="16" stroke="#C9973A" stroke-width="0.5" opacity="0"
-          style="animation: fadeIn 0.5s ease 3s forwards;"/>
-        <circle cx="210" cy="140" r="28" stroke="#C9973A" stroke-width="0.5" opacity="0"
-          style="animation: fadeIn 0.5s ease 3.2s forwards; opacity: 0.3;"/>
-
-        <!-- D letterform hint -->
-        <path d="M 94 90 L 94 190 L 126 190 C 162 190, 186 168, 186 140 C 186 112, 162 90, 126 90 Z"
-          stroke="rgba(250,246,240,0.04)" stroke-width="1" fill="none"/>
-
-        <!-- Label text -->
-        <text x="140" y="258" text-anchor="middle"
-          font-family="'Cormorant Garamond', serif" font-size="11"
-          fill="rgba(196,154,108,0.5)" letter-spacing="6" font-style="italic">
-          WHERE FASHION FEELS RIGHT
-        </text>
-      </svg>
+  <div class="stats">
+    <div class="stat">
+      <span class="stat-val">₹40,000 Cr</span>
+      <span class="stat-lbl">Lost to fashion returns every year in India</span>
     </div>
-  </div>
-
-  <!-- Stats -->
-  <div class="hero-stats">
-    <div class="hero-stat">
-      <span class="stat-value">₹40,000 Cr</span>
-      <span class="stat-label">Lost to returns annually in India</span>
+    <div class="stat">
+      <span class="stat-val">30–40%</span>
+      <span class="stat-lbl">Average return rate for Indian D2C fashion brands</span>
     </div>
-    <div class="hero-stat">
-      <span class="stat-value">30–40%</span>
-      <span class="stat-label">Average D2C fashion return rate</span>
-    </div>
-    <div class="hero-stat">
-      <span class="stat-value">38.3%</span>
-      <span class="stat-label">VTON market CAGR in India</span>
+    <div class="stat">
+      <span class="stat-val">30 sec</span>
+      <span class="stat-lbl">Time for a customer to try on any outfit on Dhrivy</span>
     </div>
   </div>
 </section>
 
-<!-- ── PROBLEM ─────────────────────────────────────── -->
-<section class="problem" id="problem">
-  <div class="problem-left">
-    <span class="section-tag reveal">The Problem</span>
-    <h2 class="section-headline reveal">Fashion is bought<br><em>in the dark.</em></h2>
-    <p class="section-body reveal">
-      Your customer makes a ₹1,500 decision based on a flat image on a model who looks nothing like them. They guess. They buy. They return. You lose margin, inventory, and trust — every single day.
-    </p>
-    <br>
-    <p class="section-body reveal" style="margin-top: 16px;">
-      This is not a customer problem. This is a system problem. And it is completely solvable.
-    </p>
-  </div>
-
-  <div class="problem-stories">
-    <div class="story-card">
-      <span class="story-number">01</span>
-      <div>
-        <span class="story-name">Priya — The Wedding Outfit</span>
-        <p class="story-text">"She loved the silk kurta. Bought it. The colour washed her out. She returned it. The brand lost ₹800 and a customer. And never knew why."</p>
-      </div>
+<section class="sec problem" id="problem">
+  <div class="prob-grid">
+    <div>
+      <span class="sec-tag">The Problem</span>
+      <h2 class="sec-title">Your customers are buying<br><em>in the dark.</em></h2>
+      <p class="sec-body">Every order is a guess. A flat image on a model who looks nothing like your customer tells her nothing about how that kurta will look on her own body, skin tone, or shape.<br><br>She guesses. She buys. She returns. You lose margin, inventory, and trust — every single day.</p>
     </div>
-    <div class="story-card">
-      <span class="story-number">02</span>
-      <div>
-        <span class="story-name">Arjun — The Shirt That Never Fit</span>
-        <p class="story-text">"Ordered a premium shirt. The shoulders were off. Returned it. The brand had no idea which size was failing — or why."</p>
+    <div class="stories">
+      <div class="story">
+        <span class="snum">01</span>
+        <div>
+          <span class="slbl">Priya — The Wedding Outfit</span>
+          <p class="squote">"She loved the silk kurta. Bought it. The colour washed her out. She returned it. The brand lost ₹800 and a customer — and never knew why."</p>
+        </div>
       </div>
-    </div>
-    <div class="story-card">
-      <span class="story-number">03</span>
-      <div>
-        <span class="story-name">Meena — The Cart Abandoned</span>
-        <p class="story-text">"She wanted the kurta. Wasn't sure about the size. Left the page. The brand never knew she was there."</p>
+      <div class="story">
+        <span class="snum">02</span>
+        <div>
+          <span class="slbl">Arjun — The Shirt That Never Fit</span>
+          <p class="squote">"Ordered a premium shirt. Shoulders were off. Returned it. The brand had no idea which size was failing — or why."</p>
+        </div>
       </div>
-    </div>
-    <div class="story-card">
-      <span class="story-number">04</span>
-      <div>
-        <span class="story-name">The Founder — Invisible Craftsmanship</span>
-        <p class="story-text">"Her handloom sarees are extraordinary. But photographed on a plastic mannequin — they look like nothing. Her brand is invisible."</p>
+      <div class="story">
+        <span class="snum">03</span>
+        <div>
+          <span class="slbl">Meena — The Cart Abandoned</span>
+          <p class="squote">"She wanted the kurta. Wasn't sure about the size. Left the page. The brand never knew she was there."</p>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ── SOLUTION ────────────────────────────────────── -->
-<section class="solution" id="solution">
-  <div class="solution-inner">
-    <span class="section-tag reveal">The Platform</span>
-    <h2 class="section-headline reveal">One platform.<br><em>The complete journey.</em></h2>
-    <p class="section-body reveal">Dhrivy understands your customer before purchase, during purchase, and after purchase. No other platform in Indian fashion does all three.</p>
-
-    <div class="solution-grid">
-      <!-- Card 1 -->
-      <div class="solution-card reveal">
-        <span class="card-phase">Layer 01 — Now</span>
-        <h3 class="card-title">Style Assistant<br>+ Virtual Try-On</h3>
-        <p class="card-body">Your customer types what they want. Dhrivy finds it in your catalogue. They try it on using their own photo — in 30 seconds. No app. No friction.</p>
-        <ul class="card-features">
-          <li>Natural language product discovery</li>
-          <li>Virtual try-on in under 30 seconds</li>
-          <li>Works on any D2C website</li>
-          <li>One JavaScript snippet to integrate</li>
-          <li>Indian skin tones and body types optimised</li>
-        </ul>
-      </div>
-
-      <!-- Card 2 -->
-      <div class="solution-card reveal">
-        <span class="card-phase">Layer 02 — Phase 2</span>
-        <h3 class="card-title">Conversion<br>Intelligence</h3>
-        <p class="card-body">Ask your data anything. "Which product had the most try-ons this week?" "Why are customers dropping off?" Real answers. Instantly.</p>
-        <ul class="card-features">
-          <li>Talk to Data — plain language analytics</li>
-          <li>Try-on to purchase conversion tracking</li>
-          <li>Size and style abandonment insights</li>
-          <li>Voice of Customer sentiment analysis</li>
-          <li>Post-purchase intelligence dashboard</li>
-        </ul>
-      </div>
-
-      <!-- Card 3 -->
-      <div class="solution-card reveal">
-        <span class="card-phase">Layer 03 — Phase 3</span>
-        <h3 class="card-title">AI Fashion<br>Content</h3>
-        <p class="card-body">Upload your catalogue. Dhrivy generates your lookbook — diverse Indian models, real skin tones, real body types. No photographer. No studio.</p>
-        <ul class="card-features">
-          <li>AI-generated lookbooks and reels</li>
-          <li>Diverse Indian model representation</li>
-          <li>Campaign content at zero shoot cost</li>
-          <li>Sovereign infrastructure — data stays in India</li>
-          <li>DPDP compliant by design</li>
-        </ul>
-      </div>
+<section class="sec how" id="how">
+  <span class="sec-tag">The Dhrivy Difference</span>
+  <h2 class="sec-title">Not just try-on.<br><em>The complete customer journey.</em></h2>
+  <p class="sec-body">Other tools let customers try on clothes. Dhrivy gives your brand a complete AI layer — from the moment a customer arrives to the insight you need after they leave.</p>
+  <div class="steps">
+    <div class="step">
+      <span class="snum2">01</span>
+      <p class="stitle">Discover — Natural Language Search</p>
+      <p class="sbody">Customer types what they want in plain language — "blue silk kurta under ₹1,500 for a wedding." Dhrivy's style assistant finds it in your catalogue instantly. No browsing. No filtering. Just conversation.</p>
+    </div>
+    <div class="step">
+      <span class="snum2">02</span>
+      <p class="stitle">Try — Virtual Try-On in 30 Seconds</p>
+      <p class="sbody">Customer uploads their photo. Dhrivy shows them exactly how your product looks on their own body — their skin tone, their shape, their proportions. In under 30 seconds. No app. No friction.</p>
+    </div>
+    <div class="step">
+      <span class="snum2">03</span>
+      <p class="stitle">Decide — Feel Certain. Buy Right.</p>
+      <p class="sbody">No more guessing. No more "will this suit me?" The customer sees herself in your clothes before buying. She feels certain. She clicks buy. She keeps it. Your returns fall.</p>
+    </div>
+    <div class="step">
+      <span class="snum2">04</span>
+      <p class="stitle">Learn — Your Brand Gets Smarter</p>
+      <p class="sbody">Every try-on generates intelligence for your brand. Which products are tried but not bought? Which sizes are abandoned? What styles convert? Ask in plain language — get instant answers. Your brand learns with every customer.</p>
     </div>
   </div>
 </section>
 
-<!-- ── BELIEF ───────────────────────────────────────── -->
 <section class="belief">
-  <p class="belief-quote reveal">
-    "We don't just connect brands to customers.<br>
-    We help them <em>understand each other</em> —<br>
-    so fashion stops being a gamble<br>
-    and starts being a conversation."
-  </p>
-  <span class="belief-attr reveal">Yoga · Founder & CEO, Dhrivy AI Private Limited · Chennai, India</span>
+  <p class="bquote">"We don't just connect brands to customers. We help them <em>understand each other</em> — so fashion stops being a gamble and starts being a conversation."</p>
+  <span class="battr">Yognin · Founder and CEO, Dhrivy AI Private Limited · Chennai, India</span>
 </section>
 
-<!-- ── PILOT ────────────────────────────────────────── -->
+<!-- WHY DHRIVY -->
+<section class="sec" id="why" style="background:var(--white)">
+  <span class="sec-tag">Why Dhrivy</span>
+  <h2 class="sec-title">Your brand. Your data.<br><em>Your customers.</em></h2>
+  <p class="sec-body">Dhrivy gives independent Indian D2C brands a complete AI try-on experience — embedded on their own website, built for Indian bodies, and designed so brand data stays with the brand.</p>
+  <div class="steps" style="margin-top:48px">
+    <div class="step">
+      <span class="snum2" style="color:var(--sand)">01</span>
+      <p class="stitle">On Your Website. Your Experience.</p>
+      <p class="sbody">Dhrivy embeds directly on your website. Customers never leave your brand to try on clothes. Your domain. Your relationship. Your conversion.</p>
+    </div>
+    <div class="step">
+      <span class="snum2" style="color:var(--sand)">02</span>
+      <p class="stitle">Your Data. Fully Yours.</p>
+      <p class="sbody">Every try-on generates intelligence — which products convert, which sizes fail, what your customers prefer. That data belongs entirely to your brand.</p>
+    </div>
+    <div class="step">
+      <span class="snum2" style="color:var(--sand)">03</span>
+      <p class="stitle">Built for Indian Bodies.</p>
+      <p class="sbody">Indian skin tones, body types, garment styles — sarees, kurtas, lehengas, western wear. Dhrivy is built and tuned specifically for India.</p>
+    </div>
+    <div class="step">
+      <span class="snum2" style="color:var(--sand)">04</span>
+      <p class="stitle">Privacy First. DPDP Compliant.</p>
+      <p class="sbody">Customer photos deleted within 24 hours. Data processed on Indian servers. Full compliance with India's Digital Personal Data Protection Act.</p>
+    </div>
+  </div>
+</section>
+
 <section class="pilot" id="pilot">
-  <div class="pilot-left">
-    <span class="section-tag">Pilot Program</span>
-    <h2 class="section-headline">60 days.<br>Free.<br>Zero risk.</h2>
-    <p class="section-body" style="margin-top: 24px;">
-      We're onboarding our first cohort of Indian D2C fashion brands. You get the full platform — completely free for 60 days. We get honest feedback.
-    </p>
-
-    <div class="pilot-offer">
-      <div class="offer-item">
-        <div class="offer-check"></div>
-        <p class="offer-text"><strong>Full Dhrivy Growth Plan</strong> — Style Assistant + VTON embedded on your website</p>
-      </div>
-      <div class="offer-item">
-        <div class="offer-check"></div>
-        <p class="offer-text"><strong>Up to 2,000 try-ons</strong> per month — real customers, real data</p>
-      </div>
-      <div class="offer-item">
-        <div class="offer-check"></div>
-        <p class="offer-text"><strong>Analytics dashboard</strong> — see exactly what's working</p>
-      </div>
-      <div class="offer-item">
-        <div class="offer-check"></div>
-        <p class="offer-text"><strong>Dedicated integration support</strong> — we set it up for you</p>
-      </div>
-      <div class="offer-item">
-        <div class="offer-check"></div>
-        <p class="offer-text">Worth <strong>₹70,000</strong> — yours at zero cost for 60 days</p>
-      </div>
+  <div class="pilot-grid">
+    <div class="pleft">
+      <span class="sec-tag">Pilot Program</span>
+      <h2 class="sec-title">60 days.<br>Free.<br>Zero risk.</h2>
+      <p class="sec-body">We are onboarding our first cohort of Indian D2C fashion brands. You get the full Dhrivy platform — completely free for 60 days. Your brand data stays yours. Always.</p>
+      <ul class="offers">
+        <li class="oitem"><div class="odot"></div><p class="otxt"><strong>Style Assistant + Virtual Try-On</strong> embedded on your website</p></li>
+        <li class="oitem"><div class="odot"></div><p class="otxt"><strong>Up to 2,000 try-ons</strong> per month — real customers, real data</p></li>
+        <li class="oitem"><div class="odot"></div><p class="otxt"><strong>Analytics dashboard</strong> — see which products convert</p></li>
+        <li class="oitem"><div class="odot"></div><p class="otxt"><strong>Dedicated support</strong> — we set everything up for you</p></li>
+        <li class="oitem"><div class="odot"></div><p class="otxt">Worth <strong>₹70,000</strong> — yours at zero cost for 60 days</p></li>
+      </ul>
     </div>
-  </div>
-
-  <div class="pilot-right">
-    <span class="section-tag">Get Started</span>
-    <h2 class="section-headline" style="font-size: 36px;">Request your<br><em>free pilot.</em></h2>
-    <p class="section-body" style="margin-top: 16px;">Tell us about your brand. We'll reach out within 24 hours to schedule a demo.</p>
-
-    <form class="contact-form" onsubmit="handleSubmit(event)">
-      <div class="form-field">
-        <label class="form-label">Your Name</label>
-        <input type="text" class="form-input" placeholder="Anand Kumar" required>
+    <div class="pright">
+      <span class="sec-tag">Get Started</span>
+      <h2 class="sec-title">Request your<br><em>free pilot.</em></h2>
+      <p class="sec-body" style="margin-top:10px">Tell us about your brand. We will be in touch within 24 hours.</p>
+      <form class="form" onsubmit="handleSubmit(event)">
+        <div class="field"><label class="flbl">Your Name</label><input type="text" class="finput" placeholder="Anand Kumar" required></div>
+        <div class="field"><label class="flbl">Brand Name</label><input type="text" class="finput" placeholder="Your D2C Fashion Brand" required></div>
+        <div class="field"><label class="flbl">Email Address</label><input type="email" class="finput" placeholder="you@yourbrand.com" required></div>
+        <div class="field"><label class="flbl">Website or Instagram</label><input type="text" class="finput" placeholder="yourbrand.com or @yourbrand"></div>
+        <button type="submit" class="fsub" id="submitBtn">Request Free Pilot</button>
+      </form>
+      <div class="cinfo">
+        <p class="crow">Email: <a href="/cdn-cgi/l/email-protection#eb92848c858285ab8f8399829d92c58a82"><span class="__cf_email__" data-cfemail="473e2820292e2907232f352e313e69262e">[email&#160;protected]</span></a></p>
+        <p class="crow">LinkedIn: <a href="https://linkedin.com/company/dhrivy-ai" target="_blank">linkedin.com/company/dhrivy-ai</a></p>
+        <p class="crow">Based in Chennai, India</p>
       </div>
-      <div class="form-field">
-        <label class="form-label">Brand Name</label>
-        <input type="text" class="form-input" placeholder="Your D2C Fashion Brand" required>
-      </div>
-      <div class="form-field">
-        <label class="form-label">Email Address</label>
-        <input type="email" class="form-input" placeholder="you@yourbrand.com" required>
-      </div>
-      <div class="form-field">
-        <label class="form-label">Website or Instagram</label>
-        <input type="text" class="form-input" placeholder="yourbrand.com or @yourbrand">
-      </div>
-      <button type="submit" class="form-submit">Request Free Pilot →</button>
-    </form>
-
-    <div class="direct-contact">
-      <p class="contact-line">Email: <a href="/cdn-cgi/l/email-protection#5f2630383e1f3b372d362926713e36"><span class="__cf_email__" data-cfemail="720b1d151332161a001b040b5c131b">[email&#160;protected]</span></a></p>
-      <p class="contact-line">LinkedIn: <a href="https://linkedin.com/company/dhrivy-ai" target="_blank">linkedin.com/company/dhrivy-ai</a></p>
-      <p class="contact-line">Based in: <a href="#">Chennai, India</a></p>
     </div>
   </div>
 </section>
 
-<!-- ── FOOTER ──────────────────────────────────────── -->
 <footer>
-  <div>
-    <p class="footer-brand">Dhrivy<span>.ai</span></p>
-    <p class="footer-tagline" style="margin-top: 6px;">Where Fashion Feels Right</p>
+  <p class="fbrand">Dhrivy<span>.ai</span></p>
+  <p class="fmid">2026 Dhrivy AI Private Limited · Chennai, India</p>
+  <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap;justify-content:center;">
+    <ul class="flinks">
+      <li><a href="#problem">Problem</a></li>
+      <li><a href="#how">How It Works</a></li>
+      <li><a href="#pilot">Pilot</a></li>
+      <li><a href="mailto:yognin@dhrivy.ai">Contact</a></li>
+    </ul>
+    <div style="display:flex;gap:8px;">
+      <a href="https://instagram.com/dhrivy.ai" target="_blank" style="width:28px;height:28px;border:1px solid rgba(255,255,255,0.15);border-radius:50%;display:flex;align-items:center;justify-content:center;">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="rgba(255,255,255,0.45)"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+      </a>
+      <a href="https://linkedin.com/company/dhrivy-ai" target="_blank" style="width:28px;height:28px;border:1px solid rgba(255,255,255,0.15);border-radius:50%;display:flex;align-items:center;justify-content:center;">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="rgba(255,255,255,0.45)"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+      </a>
+      <a href="https://twitter.com/dhrivyai" target="_blank" style="width:28px;height:28px;border:1px solid rgba(255,255,255,0.15);border-radius:50%;display:flex;align-items:center;justify-content:center;">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="rgba(255,255,255,0.45)"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.737-8.835L1.254 2.25H8.08l4.253 5.622 5.911-5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+      </a>
+      <a href="https://youtube.com/@dhrivyai" target="_blank" style="width:28px;height:28px;border:1px solid rgba(255,255,255,0.15);border-radius:50%;display:flex;align-items:center;justify-content:center;">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="rgba(255,255,255,0.45)"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+      </a>
+    </div>
   </div>
-  <p class="footer-tagline">© 2026 Dhrivy AI Private Limited · Chennai, India</p>
-  <ul class="footer-links">
-    <li><a href="#problem">Problem</a></li>
-    <li><a href="#solution">Platform</a></li>
-    <li><a href="#pilot">Pilot</a></li>
-    <li><a href="/cdn-cgi/l/email-protection#077e68606647636f756e717e29666e">Contact</a></li>
-  </ul>
 </footer>
 
-<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
-// ── Custom cursor
-const cursor = document.getElementById('cursor');
-const cursorRing = document.getElementById('cursorRing');
-let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
-
-document.addEventListener('mousemove', e => {
-  mouseX = e.clientX; mouseY = e.clientY;
-  cursor.style.left = mouseX + 'px';
-  cursor.style.top = mouseY + 'px';
-});
-
-function animateRing() {
-  ringX += (mouseX - ringX) * 0.12;
-  ringY += (mouseY - ringY) * 0.12;
-  cursorRing.style.left = ringX + 'px';
-  cursorRing.style.top = ringY + 'px';
-  requestAnimationFrame(animateRing);
-}
-animateRing();
-
-// ── Nav scroll
-const nav = document.getElementById('nav');
-window.addEventListener('scroll', () => {
-  nav.classList.toggle('scrolled', window.scrollY > 60);
-});
-
-// ── Scroll reveal
-const reveals = document.querySelectorAll('.reveal, .story-card');
-const observer = new IntersectionObserver(entries => {
-  entries.forEach((entry, i) => {
-    if (entry.isIntersecting) {
-      setTimeout(() => entry.target.classList.add('visible'), i * 80);
-      observer.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.1 });
-reveals.forEach(el => observer.observe(el));
-
-// ── Form submit
-function handleSubmit(e) {
-  e.preventDefault();
-  const btn = e.target.querySelector('.form-submit');
-  btn.textContent = 'Request Sent ✓';
-  btn.style.background = '#16A34A';
-  btn.disabled = true;
-  setTimeout(() => {
-    btn.textContent = "We'll be in touch within 24 hours →";
-  }, 1500);
-}
-
-// ── Smooth anchor scroll
-document.querySelectorAll('a[href^="#"]').forE
+<script>
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',window.
